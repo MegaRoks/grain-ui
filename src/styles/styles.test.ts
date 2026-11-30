@@ -32,6 +32,16 @@ describe('правила стилей', () => {
     expect(css).toMatch(/input:checked\+\.gr-switch__track/);
   });
 
+  it('стиль «частично отмечено» — только у чекбокса: радио без выбора тоже :indeterminate', () => {
+    const offenders = files.flatMap((f) =>
+      readFileSync(f, 'utf8')
+        .split('\n')
+        .map((line, i) => [f.replace(root, 'src'), i + 1, line] as const)
+        .filter(([, , l]) => /input:indeterminate/.test(l)),
+    );
+    expect(offenders.map(([f, n]) => `${f}:${n}`)).toEqual([]);
+  });
+
   it('закрытые оверлеи получают visibility:hidden', () => {
     const css = readFileSync(join(root, 'styles/components/overlays.css'), 'utf8');
     expect(css).toMatch(/\.gr-popover\[data-state="closed"\]\{[^}]*visibility:hidden/);
