@@ -26,7 +26,8 @@
 @media (hover:hover) and (pointer:fine){.gr-table__sort:hover{color:var(--text-strong);background:var(--surface-hover)}}
 th[style*="right"] .gr-table__sort{flex-direction:row-reverse}
 .gr-table__empty{height:120px!important;text-align:center;color:var(--text-subtle)}
-/* indeterminate для чекбокса «выбрать все» */
-.gr-check input:indeterminate+.gr-check__box{background:var(--action-accent);box-shadow:none}
-.gr-check input:indeterminate+.gr-check__box svg{opacity:0}
-.gr-check input:indeterminate+.gr-check__box::before{content:"";width:8px;height:1.5px;border-radius:1px;background:var(--text-on-action)}
+/* indeterminate для чекбокса «выбрать все». Только [type=checkbox]: радио-группа
+   без выбранного значения по спецификации тоже :indeterminate, а у Radio тот же .gr-check */
+.gr-check input[type="checkbox"]:indeterminate+.gr-check__box{background:var(--action-accent);box-shadow:none}
+.gr-check input[type="checkbox"]:indeterminate+.gr-check__box svg{opacity:0}
+.gr-check input[type="checkbox"]:indeterminate+.gr-check__box::before{content:"";width:8px;height:1.5px;border-radius:1px;background:var(--text-on-action)}
