@@ -6,6 +6,10 @@ describe('Card', () => {
     render(<Card data-testid="c" variant="raised" interactive divided />);
     expect(screen.getByTestId('c')).toHaveClass('gr-card', 'gr-card--raised', 'gr-card--interactive', 'gr-card--divided');
   });
+  it('inset — вдавленная поверхность', () => {
+    render(<Card data-testid="i" variant="inset" />);
+    expect(screen.getByTestId('i')).toHaveClass('gr-card--inset');
+  });
   it('рендерит шапку, тело и футер', () => {
     render(
       <Card>

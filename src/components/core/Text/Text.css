@@ -1,0 +1,10 @@
+/* Text: только тон и размер — отступы и раскладка остаются за Stack/Inline. */
+p.gr-text{margin:0}
+.gr-text--strong{color:var(--text-strong)}
+.gr-text--muted{color:var(--text-muted)}
+.gr-text--subtle{color:var(--text-subtle)}
+.gr-text--danger{color:var(--text-danger)}
+.gr-text--sm{font-size:var(--text-12)}
+.gr-text--md{font-size:var(--text-13)}
+.gr-text--lg{font-size:var(--text-14)}
+.gr-text--mono{font-family:var(--font-mono);overflow-wrap:anywhere}

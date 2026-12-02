@@ -30,6 +30,14 @@ export * from './components/navigation/BottomNav';
 export * from './components/forms/ColorSwatches';
 export * from './components/forms/ChipGroup';
 export * from './components/data/Heatmap';
+export * from './components/navigation/Accordion';
+export * from './components/forms/Textarea';
+export * from './components/feedback/Callout';
+export * from './components/feedback/EmptyState';
+export * from './components/data/DescriptionList';
+export * from './components/core/Text';
+export * from './components/core/Quote';
+export * from './components/data/CodeBlock';
 // @new-component-exports — генератор добавляет экспорты выше этой строки
 
 export { cx } from './utils/cx';

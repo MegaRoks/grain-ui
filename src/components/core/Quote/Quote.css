@@ -1,0 +1,6 @@
+/* Quote: текст сохраняет переносы — реплики приходят многострочными. */
+.gr-quote{margin:0;padding:var(--space-2) var(--space-3);border-left:2px solid var(--border-default);
+  border-radius:var(--radius-4);background:var(--surface-inset);color:var(--text-body);
+  font-size:var(--text-13);line-height:var(--leading-normal);white-space:pre-wrap;overflow-wrap:anywhere}
+.gr-quote--accent{border-left-color:var(--text-accent);color:var(--text-strong)}
+.gr-quote__author{margin-right:var(--space-1-5);font-weight:var(--weight-semibold);color:var(--text-strong)}

@@ -1,0 +1,11 @@
+/* Textarea: та же поверхность и кольцо фокуса, что у Input; ширина — по контейнеру, высота — rows и ручка вниз. */
+.gr-textarea{box-sizing:border-box;width:100%;min-height:calc(var(--control-h-md) * 1.5);margin:0;
+  padding:var(--space-2) var(--space-2-5);border:0;border-radius:var(--radius-control);
+  background:var(--surface-raised);box-shadow:var(--shadow-xs);color:var(--text-strong);
+  font-family:inherit;font-size:var(--text-13);line-height:var(--leading-normal);letter-spacing:var(--tracking-body);
+  resize:vertical;transition:box-shadow var(--duration-hover) var(--ease-hover)}
+.gr-textarea::placeholder{color:var(--text-subtle)}
+.gr-textarea:focus{outline:none}
+.gr-textarea:focus-visible{box-shadow:var(--ring-focus)}
+.gr-textarea:disabled{opacity:.6;cursor:not-allowed}
+.gr-textarea--invalid{box-shadow:var(--ring-danger)}

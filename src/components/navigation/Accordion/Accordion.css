@@ -1,0 +1,21 @@
+/* Accordion. Рамка фокуса — inset внутри заголовка: снаружи её обрезает overflow группы. */
+.gr-accordion{border:1px solid var(--border-subtle);border-radius:var(--radius-8);overflow:hidden;background:var(--surface-card)}
+.gr-accordion__item+.gr-accordion__item{border-top:1px solid var(--border-subtle)}
+.gr-accordion__summary{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2-5) var(--space-3);
+  cursor:pointer;list-style:none;font-size:var(--text-13);color:var(--text-body);
+  transition:background-color var(--duration-hover) var(--ease-hover)}
+.gr-accordion__summary::-webkit-details-marker{display:none}
+.gr-accordion__summary::before{content:'';flex:none;width:6px;height:6px;
+  border-right:1.5px solid var(--text-muted);border-bottom:1.5px solid var(--text-muted);
+  transform:rotate(-45deg);transition:transform var(--duration-hover) var(--ease-out)}
+.gr-accordion__item[open]>.gr-accordion__summary::before{transform:rotate(45deg)}
+.gr-accordion__summary:hover{background:var(--surface-hover)}
+.gr-accordion__summary:focus{outline:none}
+.gr-accordion__summary:focus-visible{box-shadow:inset var(--ring-focus)}
+.gr-accordion__title{display:inline-flex;align-items:center;gap:var(--space-2);min-width:0}
+.gr-accordion__meta{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-12);color:var(--text-muted)}
+.gr-accordion__body{padding:var(--space-1) var(--space-3) var(--space-3);min-width:0}
+.gr-accordion__body>.gr-accordion{margin-top:var(--space-2)}
+.gr-accordion__item--inline>.gr-accordion__summary{padding:var(--space-1) 0;color:var(--text-muted)}
+.gr-accordion__item--inline>.gr-accordion__summary:hover{background:none;color:var(--text-body)}
+.gr-accordion__item--inline>.gr-accordion__body{padding:var(--space-2) 0 0}

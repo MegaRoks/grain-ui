@@ -44,12 +44,12 @@ Peer dependencies: `react >= 18`, `react-dom >= 18`, `lucide-react`.
 ## Components
 
 - **Layout:** Stack, Inline, Grid, GridItem, AppShell
-- **Core:** Icon, Button, IconButton, Badge, Tag, Card
-- **Forms:** Input, Select, Checkbox, Radio, Switch, ChipGroup, ColorSwatches
-- **Navigation:** Tabs + TabPanel, Sidebar + SidebarSection + NavItem, BottomNav
-- **Data:** Table, LineChart, BarChart, Sparkline, Heatmap, CalendarHeatmap, Avatar, AvatarGroup
+- **Core:** Icon, Button, IconButton, Badge, Tag, Card, Text, Quote
+- **Forms:** Input, Textarea, Select, Checkbox, Radio, Switch, ChipGroup, ColorSwatches
+- **Navigation:** Tabs + TabPanel, Accordion + AccordionItem, Sidebar + SidebarSection + NavItem, BottomNav
+- **Data:** Table, DescriptionList, CodeBlock + Code, LineChart, BarChart, Sparkline, Heatmap, CalendarHeatmap, Avatar, AvatarGroup
 - **Overlays:** Dialog, BottomSheet, Popover, Tooltip
-- **Feedback:** Toast, Spinner, Skeleton, LoadingRegion, Progress
+- **Feedback:** Toast, Callout, EmptyState, Spinner, Skeleton, LoadingRegion, Progress
 
 A complete example lives in the *Patterns/Dashboard* story.
 
