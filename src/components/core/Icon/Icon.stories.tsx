@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Rocket } from 'lucide-react';
+import { GitBranch, Rocket, Send, SquareTerminal } from '../../../icons';
+import { Button } from '../Button';
 import { Icon } from './Icon';
 
 const meta = {
@@ -11,7 +12,8 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: 'В Storybook зарегистрирован весь набор Lucide. В приложении регистрируйте только нужные: `registerIcons({ Rocket })`, или передавайте компонент: `<Icon name={Rocket} />`.',
+        component:
+          "Иконки — из `grain-ui/icons` (весь Lucide, версию задаёт кит): `import { Rocket } from 'grain-ui/icons'`, затем `<Icon name={Rocket} />` или `iconStart={Rocket}`. Lucide напрямую не импортируйте — получится вторая версия набора. Имена строкой (`name=\"rocket\"`) — для встроенных и добавленных через `registerIcons`; в Storybook зарегистрирован весь набор.",
       },
     },
   },
@@ -27,6 +29,19 @@ export const Set: Story = {
       {['rocket', 'git-branch', 'globe', 'settings', 'search', 'circle-check', 'triangle-alert', 'x'].map((n) => (
         <Icon key={n} {...args} name={n} />
       ))}
+    </div>
+  ),
+};
+
+/** Импорт из `grain-ui/icons` и передача компонента — размер и толщина 1.75 Grain UI. */
+export const FromGrainIcons: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+      <Icon name={GitBranch} />
+      <Button iconStart={Send}>Commit и push</Button>
+      <Button variant="secondary" iconStart={SquareTerminal}>
+        Открыть в Терминале
+      </Button>
     </div>
   ),
 };

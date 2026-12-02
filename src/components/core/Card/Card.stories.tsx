@@ -8,7 +8,7 @@ const meta = {
   component: Card,
   tags: ['autodocs'],
   args: { variant: 'default', divided: true },
-  argTypes: { variant: { control: 'inline-radio', options: ['default', 'flat', 'raised'] } },
+  argTypes: { variant: { control: 'inline-radio', options: ['default', 'flat', 'raised', 'inset'] } },
   render: (args) => (
     <Card {...args} style={{ width: 360 }}>
       <CardHeader title="grain-web" subtitle="Последний деплой 4 мин назад" actions={<IconButton icon="ellipsis" label="Ещё" />} />
@@ -23,4 +23,6 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Flat: Story = { args: { variant: 'flat' } };
 export const Raised: Story = { args: { variant: 'raised' } };
+/** Вдавленная поверхность — панель внутри карточки или диалога (форма, ручные команды). */
+export const Inset: Story = { args: { variant: 'inset', divided: false } };
 export const Interactive: Story = { args: { interactive: true } };

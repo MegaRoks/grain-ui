@@ -25,19 +25,19 @@ npm run test:watch   # tests in watch mode
 From GitHub (the build runs automatically via `prepare`):
 
 ```bash
-npm i github:MegaRoks/grain-ui#v0.3.0 lucide-react
+npm i github:MegaRoks/grain-ui#v0.4.0
 ```
 
 ```tsx
 import 'grain-ui/fonts.css';             // Geist fonts (separate .woff2 files) — skip if you bring your own
 import 'grain-ui/styles.css';            // tokens and component styles
-import { Button, Dialog, Input, registerIcons } from 'grain-ui';
-import { Rocket, Settings } from 'lucide-react';
+import { Button, Dialog, Input } from 'grain-ui';
+import { Rocket } from 'grain-ui/icons';  // the whole Lucide set; only imported icons end up in the bundle
 
-registerIcons({ Rocket, Settings });     // once at startup: only these icons end up in the bundle
+<Button iconStart={Rocket}>Launch</Button>
 ```
 
-Peer dependencies: `react >= 18`, `react-dom >= 18`, `lucide-react`.
+Peer dependencies: `react >= 18`, `react-dom >= 18`. Lucide comes with the kit (`grain-ui/icons`) — no separate install.
 
 > `styles.css` includes a base reset for `body`, `a`, `:focus-visible` (see `src/styles/tokens/base.css`). If it gets in the way, remove the `base.css` import from `src/styles/index.css`.
 
@@ -91,4 +91,4 @@ Creates `src/components/navigation/Accordion/` (tsx, css, stories, test, index) 
 - **Variants.** Add a value to the prop's union type and a `.gr-<name>--<variant>` modifier in CSS.
 - **State.** Draw checked/open state from the DOM (`:checked`, `[aria-expanded]`, `[data-state]`), not from classes derived from props — otherwise uncontrolled usage breaks.
 - **Overlays.** Dialog, BottomSheet, Popover and Tooltip render into `document.body` via `Portal` and are not clipped by `overflow:hidden`. For custom overlays use `useFloating`, `useFocusTrap`, `useScrollLock`.
-- **Icons.** The kit does not pull in the whole Lucide set. Built in: `check`, `x`, `chevron-*`, `chevrons-up-down`, `info`, `circle-check`, `triangle-alert`, `circle-x`, `loader-circle`, `menu`. Everything else: `registerIcons({ Rocket })` then `icon="rocket"`, or pass the component directly: `icon={Rocket}`. An unregistered name logs a hint in dev.
+- **Icons.** Import from `grain-ui/icons` (all of Lucide, version pinned by the kit) and pass the component: `iconStart={Rocket}`, `<Icon name={Rocket} />` — Grain UI applies its size and 1.75 stroke. Don't import `lucide-react` directly: you'd get a second version. Name strings (`icon="rocket"`) work for built-ins (`check`, `x`, `chevron-*`, `chevrons-up-down`, `info`, `circle-check`, `triangle-alert`, `circle-x`, `loader-circle`, `menu`) and for icons added with `registerIcons({ Rocket })`; an unregistered name logs a hint in dev.

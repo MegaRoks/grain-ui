@@ -25,9 +25,12 @@ export default defineConfig({
   ],
   build: {
     lib: {
-      entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+      entry: {
+        index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
+        icons: fileURLToPath(new URL('./src/icons.ts', import.meta.url)),
+      },
       formats: ['es', 'cjs'],
-      fileName: (f) => (f === 'es' ? 'index.js' : 'index.cjs'),
+      fileName: (f, name) => `${name}.${f === 'es' ? 'js' : 'cjs'}`,
       cssFileName: 'styles',
     },
     rollupOptions: { external: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', /^lucide-react/] },

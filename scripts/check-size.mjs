@@ -21,4 +21,10 @@ if (/\bicons\b\s*[,}]/.test(js) && /from\s*["']lucide-react["']/.test(js) && /im
   fail('dist/index.js импортирует весь набор `icons` из lucide-react — используйте именованные импорты.');
 }
 
+// grain-ui/icons — только реэкспорт lucide-react: иконки, вшитые в dist, раздули бы приложение целиком
+const icons = readFileSync('dist/icons.js', 'utf8');
+if (statSync('dist/icons.js').size > 2 * 1024 || !/from\s*["']lucide-react["']/.test(icons)) {
+  fail('dist/icons.js должен быть реэкспортом lucide-react, а не копией набора иконок.');
+} else console.log(`✔ dist/icons.js: реэкспорт lucide-react`);
+
 process.exit(failed ? 1 : 0);
