@@ -2,8 +2,8 @@ import * as React from 'react';
 import { cx } from '../../../utils/cx';
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** flat — только hairline, default — shadow-sm, raised — shadow-md. */
-  variant?: 'default' | 'flat' | 'raised';
+  /** flat — только hairline, default — shadow-sm, raised — shadow-md, inset — вдавленная поверхность: панель действий внутри другой карточки. */
+  variant?: 'default' | 'flat' | 'raised' | 'inset';
   /** Hover-подъём и press-scale 0.995 — только для карточек-ссылок. */
   interactive?: boolean;
   /** Линия под шапкой. */

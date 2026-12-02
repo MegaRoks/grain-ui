@@ -1,0 +1,6 @@
+/* EmptyState: по центру, приглушённо — пустота не должна спорить с контентом рядом. */
+.gr-empty{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);padding:var(--space-6) var(--space-4);text-align:center}
+.gr-empty__icon{color:var(--text-subtle);margin-bottom:var(--space-1)}
+.gr-empty__title{margin:0;font-size:var(--text-13);color:var(--text-muted)}
+.gr-empty__desc{margin:0;font-size:var(--text-12);color:var(--text-subtle)}
+.gr-empty__action{margin-top:var(--space-2)}

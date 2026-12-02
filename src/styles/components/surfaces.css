@@ -2,6 +2,7 @@
   transition:box-shadow var(--duration-hover) var(--ease-hover),transform var(--duration-press) var(--ease-out)}
 .gr-card--flat{box-shadow:var(--hairline)}
 .gr-card--raised{box-shadow:var(--shadow-md)}
+.gr-card--inset{background:var(--surface-inset);box-shadow:var(--hairline)}
 .gr-card--interactive{cursor:pointer}
 .gr-card--interactive:active{transform:scale(.995)}
 @media (hover:hover) and (pointer:fine){.gr-card--interactive:hover{box-shadow:var(--shadow-md)}}

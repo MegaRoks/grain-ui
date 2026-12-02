@@ -1,0 +1,6 @@
+/* CodeBlock и Code: моноширинный текст на вдавленной поверхности. */
+.gr-codeblock{margin:0;padding:var(--space-3);border-radius:var(--radius-8);background:var(--surface-inset);
+  color:var(--text-body);font-family:var(--font-mono);font-size:var(--text-12);line-height:var(--leading-normal);
+  white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}
+.gr-code{padding:1px 6px;border-radius:var(--radius-4);background:var(--surface-inset);
+  font-family:var(--font-mono);font-size:var(--text-12);overflow-wrap:anywhere}

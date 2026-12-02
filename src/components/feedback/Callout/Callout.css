@@ -1,0 +1,16 @@
+/* Callout: заливка и текст — из статусных токенов, нейтральный — вдавленная поверхность. */
+.gr-callout{display:flex;align-items:flex-start;gap:var(--space-2-5);padding:var(--space-3) var(--space-4);
+  border-radius:var(--radius-8);background:var(--surface-inset);color:var(--text-body);
+  font-size:var(--text-13);line-height:var(--leading-normal)}
+.gr-callout__icon{flex:none;margin-top:2px}
+.gr-callout__body{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.gr-callout__title{font-weight:var(--weight-semibold);margin-bottom:var(--space-0-5)}
+.gr-callout__action{flex:none}
+.gr-callout--accent{background:var(--status-accent-bg);color:var(--status-accent-fg)}
+.gr-callout--success{background:var(--status-success-bg);color:var(--status-success-fg)}
+.gr-callout--warning{background:var(--status-warning-bg);color:var(--status-warning-fg)}
+.gr-callout--danger{background:var(--status-danger-bg);color:var(--status-danger-fg)}
+.gr-callout--accent .gr-callout__icon{color:var(--status-accent-icon)}
+.gr-callout--success .gr-callout__icon{color:var(--status-success-icon)}
+.gr-callout--warning .gr-callout__icon{color:var(--status-warning-icon)}
+.gr-callout--danger .gr-callout__icon{color:var(--status-danger-icon)}

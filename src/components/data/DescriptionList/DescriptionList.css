@@ -1,0 +1,4 @@
+/* DescriptionList: сетка в две колонки; длинные значения переносятся, а не растягивают страницу. */
+.gr-dlist{display:grid;gap:var(--space-2) var(--space-4);margin:0;font-size:var(--text-13);line-height:20px}
+.gr-dlist__term{color:var(--text-muted)}
+.gr-dlist__value{margin:0;min-width:0;color:var(--text-body);overflow-wrap:anywhere}
