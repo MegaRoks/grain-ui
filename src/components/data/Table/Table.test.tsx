@@ -66,6 +66,10 @@ describe('Table', () => {
     expect(cell).toHaveAttribute('title', 'grain-web');
     expect(screen.getByRole('cell', { name: /^1\s200$/ })).not.toHaveAttribute('title');
   });
+  it('пустая строка — без подсветки при наведении', () => {
+    render(<Table caption="Проекты" columns={columns} rows={[]} rowKey="id" empty="Пусто" />);
+    expect(screen.getByText('Пусто').closest('tr')).toHaveAttribute('data-empty');
+  });
   it('пустое состояние и загрузка', () => {
     const { rerender } = render(<Table columns={columns} rows={[]} rowKey="id" empty="Проектов пока нет" />);
     expect(screen.getByText('Проектов пока нет')).toBeInTheDocument();

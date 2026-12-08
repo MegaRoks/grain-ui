@@ -42,6 +42,19 @@ describe('Chart', () => {
     expect(container.querySelector('.gr-chart__plot')).toHaveStyle({ minHeight: '180px' });
     expect(screen.getByRole('img', { name: 'Деплои' })).toHaveAttribute('height', '180');
   });
+  it('xTickFormat — короткая подпись под осью, полная — в подсказке; minBandWidth — прокрутка вместо пропуска подписей', () => {
+    const many = Array.from({ length: 20 }, (_, i) => ({ key: 'VKDOC-' + (60100 + i), v: i }));
+    const { container } = render(
+      <BarChart label="Токены" data={many} x="key" series={[{ key: 'v', label: 'Токены' }]} xTickFormat={(v) => String(v).replace(/^\D+-/, '')} minBandWidth={48} />,
+    );
+    const ticks = [...container.querySelectorAll('text.gr-chart__tick')].map((t) => t.textContent).filter((t) => t && t.startsWith('601'));
+    expect(ticks).toHaveLength(20);
+    expect(container.querySelector('.gr-chart__plot')).toHaveClass('gr-chart__plot--scroll');
+    expect(screen.getByRole('img', { name: 'Токены' })).toHaveAttribute('width', String(44 + 8 + 20 * 48));
+    const svg = screen.getByRole('img', { name: 'Токены' });
+    act(() => { svg.focus(); });
+    expect(screen.getByRole('status')).toHaveTextContent('VKDOC-60119');
+  });
   it('Sparkline — img с подписью', () => {
     render(<Sparkline data={[1, 3, 2, 5]} label="Рост" />);
     expect(screen.getByRole('img', { name: 'Рост' })).toBeInTheDocument();

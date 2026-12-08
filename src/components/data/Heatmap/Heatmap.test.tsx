@@ -30,6 +30,15 @@ describe('Heatmap', () => {
     fireEvent.keyDown(grid, { key: 'Home' });
     expect(screen.getByRole('status')).toHaveTextContent('1:0=1');
   });
+  it('наведение на пустую ячейку не подсвечивает её и не показывает подсказку', () => {
+    const { container } = render(<Heatmap label="А" values={values} />);
+    const cells = container.querySelectorAll('.gr-heatmap__cell');
+    fireEvent.pointerEnter(cells[4]!);
+    expect(cells[4]).not.toHaveAttribute('data-active');
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    fireEvent.pointerEnter(cells[5]!);
+    expect(cells[5]).toHaveAttribute('data-active');
+  });
   it('calendarMatrix: недели с понедельника, дни вне периода — null', () => {
     // 2026-10-14 — среда
     const m = calendarMatrix([{ date: '2026-10-14', value: 3 }, { date: '2026-10-20', value: 5 }]);

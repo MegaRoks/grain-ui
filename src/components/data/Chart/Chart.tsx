@@ -23,8 +23,12 @@ interface BaseChartProps<T extends Datum> {
   fill?: boolean;
   /** Формат значений по Y и в подсказке. */
   valueFormat?: (v: number) => string;
-  /** Формат подписей по X. */
+  /** Формат подписей по X — в подсказке и, если нет xTickFormat, под осью. */
   xFormat?: (v: unknown) => string;
+  /** Короткая подпись под осью X (полная — в подсказке через xFormat). */
+  xTickFormat?: (v: unknown) => string;
+  /** Столбчатая: минимальная ширина столбца. Не помещаются — график прокручивается по горизонтали. */
+  minBandWidth?: number;
   /** Доступное описание графика (обязательно). */
   label: string;
   /** Показать легенду. По умолчанию — если серий больше одной. */
@@ -62,7 +66,9 @@ function useChart<T extends Datum>(p: BaseChartProps<T>, band: boolean) {
   const ticks = niceTicks(Math.min(0, ...values), Math.max(0, ...values));
   const y0 = ticks[0];
   const y1 = ticks[ticks.length - 1];
-  const W = Math.max(size.width, 120);
+  const visibleW = Math.max(size.width, 120);
+  const W = band && p.minBandWidth ? Math.max(visibleW, M.left + M.right + n * p.minBandWidth) : visibleW;
+  const scroll = W > visibleW;
   const H = p.fill ? Math.max(size.height, p.height ?? 240) : (p.height ?? 240);
   const iw = W - M.left - M.right;
   const ih = H - M.top - M.bottom;
@@ -71,7 +77,10 @@ function useChart<T extends Datum>(p: BaseChartProps<T>, band: boolean) {
   const sx = (i: number) => (band ? M.left + bw * i + bw / 2 : M.left + (n > 1 ? (iw * i) / (n - 1) : iw / 2));
   const fmt = p.valueFormat ?? defaultFormat;
   const xf = p.xFormat ?? ((v: unknown) => String(v));
-  const xEvery = Math.max(1, Math.ceil(n / Math.max(1, Math.floor(iw / 64))));
+  const tf = p.xTickFormat ?? xf;
+  const labelW = Math.max(32, Math.max(0, ...p.data.map((d) => tf(d[p.x]).length)) * 6.5 + 10);
+  const step = band ? bw : n > 1 ? iw / (n - 1) : iw;
+  const xEvery = Math.max(1, Math.ceil(labelW / step));
 
   const indexAt = (clientX: number, rect: DOMRect) => {
     const px = clientX - rect.left - M.left;
@@ -108,7 +117,7 @@ function useChart<T extends Datum>(p: BaseChartProps<T>, band: boolean) {
         </g>
       ))}
       {p.data.map((d, i) => (i % xEvery === 0 ? (
-        <text key={i} className="gr-chart__tick" x={sx(i)} y={H - 6} textAnchor={band ? 'middle' : i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}>{xf(d[p.x])}</text>
+        <text key={i} className="gr-chart__tick" x={sx(i)} y={H - 6} textAnchor={band ? 'middle' : i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}>{tf(d[p.x])}</text>
       ) : null))}
     </g>
   );
@@ -138,7 +147,7 @@ function useChart<T extends Datum>(p: BaseChartProps<T>, band: boolean) {
     </table>
   );
 
-  return { ref, W, H, sx, sy, y0, bw, ih, active, handlers, legend, grid, tip, srTable };
+  return { ref, W, H, scroll, sx, sy, y0, bw, ih, active, handlers, legend, grid, tip, srTable };
 }
 
 export interface LineChartProps<T extends Datum> extends BaseChartProps<T> {
@@ -154,7 +163,7 @@ export function LineChart<T extends Datum>(props: LineChartProps<T>) {
   return (
     <div className={cx('gr-chart', props.fill && 'gr-chart--fill', className)} style={style}>
       {c.legend}
-      <div ref={c.ref} className="gr-chart__plot" style={props.fill ? { minHeight: props.height ?? 240 } : undefined}>
+      <div ref={c.ref} className={cx('gr-chart__plot', c.scroll && 'gr-chart__plot--scroll')} style={props.fill ? { minHeight: props.height ?? 240 } : undefined}>
         <svg width={c.W} height={c.H} role="img" aria-label={label} tabIndex={0} className="gr-chart__svg" {...c.handlers}>
           {c.grid}
           {series.map((s, si) => {
@@ -206,7 +215,7 @@ export function BarChart<T extends Datum>(props: BaseChartProps<T>) {
   return (
     <div className={cx('gr-chart', props.fill && 'gr-chart--fill', className)} style={style}>
       {c.legend}
-      <div ref={c.ref} className="gr-chart__plot" style={props.fill ? { minHeight: props.height ?? 240 } : undefined}>
+      <div ref={c.ref} className={cx('gr-chart__plot', c.scroll && 'gr-chart__plot--scroll')} style={props.fill ? { minHeight: props.height ?? 240 } : undefined}>
         <svg width={c.W} height={c.H} role="img" aria-label={label} tabIndex={0} className="gr-chart__svg" {...c.handlers}>
           {c.grid}
           {c.active !== null ? <rect aria-hidden="true" className="gr-chart__band" x={c.sx(c.active) - c.bw / 2} y={8} width={c.bw} height={c.ih} /> : null}

@@ -159,7 +159,7 @@ export function Table<T>({
               </tr>
             ))
           ) : sorted.length === 0 ? (
-            <tr><td colSpan={colCount} className="gr-table__empty">{empty}</td></tr>
+            <tr data-empty=""><td colSpan={colCount} className="gr-table__empty">{empty}</td></tr>
           ) : (
             sorted.map((row, i) => {
               const k = keyOf(row);
