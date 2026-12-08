@@ -35,6 +35,8 @@
   --surface-raised-hover:var(--gray-50);
   --text-on-action:var(--white);
   --action-danger-hover:var(--red-600);
+  --action-success:var(--green-500);
+  --action-success-hover:var(--green-600);
   --border-danger:var(--red-500);
   --control-off:var(--gray-300);
   --control-thumb:var(--white);
@@ -89,6 +91,7 @@
   --link-hover:var(--accent-200);
   --surface-raised-hover:#252522;
   --action-danger-hover:#E5525A;
+  --action-success-hover:#1DB45E;
   --border-danger:#F0646B;
   --control-off:rgba(255,255,255,.16);
   --tooltip-bg:#2C2C29;

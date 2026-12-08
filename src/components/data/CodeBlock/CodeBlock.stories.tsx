@@ -18,3 +18,19 @@ export const Inline: Story = {
     </p>
   ),
 };
+/** Кусок файла вокруг замечания: номера строк и подсвеченная строка. */
+export const LineNumbers: Story = {
+  args: {
+    startLine: 24,
+    highlightLines: [27],
+    wrap: false,
+    children: "export const Gate = ({ children }: Props) => {\n  const session = useSession();\n  if (!session) return null;\n  if (session.stale) logout();\n  return <>{children}</>;\n};",
+  },
+};
+export const Diff: Story = {
+  args: {
+    diff: true,
+    wrap: false,
+    children: "diff --git a/src/cache.ts b/src/cache.ts\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -10,3 +10,4 @@ export class Cache {\n   get(key: string) {\n-    return this.map[key];\n+    const hit = this.map.get(key);\n+    return hit ?? null;\n   }",
+  },
+};

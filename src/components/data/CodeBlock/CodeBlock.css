@@ -4,3 +4,12 @@
   white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}
 .gr-code{padding:1px 6px;border-radius:var(--radius-4);background:var(--surface-inset);
   font-family:var(--font-mono);font-size:var(--text-12);overflow-wrap:anywhere}
+.gr-codeblock--nowrap{white-space:pre;overflow-wrap:normal}
+/* строка — блоком: подсветка на всю ширину, пустая строка не схлопывается */
+.gr-codeblock__line{display:block;min-height:1lh}
+.gr-codeblock__no{display:inline-block;margin-right:var(--space-3);color:var(--text-subtle);user-select:none}
+.gr-codeblock__line--hit{background:var(--status-warning-bg)}
+.gr-codeblock__line--add{color:var(--status-success-fg);background:var(--status-success-bg)}
+.gr-codeblock__line--del{color:var(--status-danger-fg);background:var(--status-danger-bg)}
+.gr-codeblock__line--hunk{color:var(--text-accent)}
+.gr-codeblock__line--file{font-weight:var(--weight-semibold);color:var(--text-strong)}

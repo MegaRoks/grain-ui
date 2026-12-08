@@ -73,4 +73,11 @@ describe('Dialog', () => {
     expect(inner).toHaveBeenCalledTimes(1);
     expect(outer).not.toHaveBeenCalled();
   });
+  it('tall и вкладки: высота постоянная, вкладки — в шапке, тело — отдельно', () => {
+    render(<Dialog open title="Карточка" height="tall" tabs={<div role="tablist">вкладки</div>}>Тело</Dialog>);
+    const dlg = screen.getByRole('dialog', { name: 'Карточка' });
+    expect(dlg).toHaveClass('gr-dialog--tall');
+    expect(screen.getByRole('tablist').closest('.gr-dialog__head')).not.toBeNull();
+    expect(screen.getByText('Тело')).toHaveClass('gr-dialog__body');
+  });
 });

@@ -12,8 +12,13 @@
 .gr-dialog__head{padding:var(--space-5) var(--space-5) 0}
 .gr-dialog__title{margin:0;font-size:var(--text-16);font-weight:var(--weight-semibold);
   letter-spacing:var(--tracking-heading);color:var(--text-strong)}
+.gr-dialog__tabs{margin-top:var(--space-3)}
 .gr-dialog__desc{margin:var(--space-1-5) 0 0;font-size:var(--text-13);color:var(--text-muted);text-wrap:pretty}
-.gr-dialog__body{padding:var(--space-4) var(--space-5)}
+.gr-dialog__body{padding:var(--space-4) var(--space-5);flex:1 1 auto;min-height:0;overflow-y:auto}
+/* окно не выше экрана: длинное тело прокручивается внутри, шапка и подвал на месте */
+.gr-dialog{display:flex;flex-direction:column;max-height:calc(100dvh - 2 * var(--space-6))}
+.gr-dialog__head,.gr-dialog__foot{flex:none}
+.gr-dialog--tall{height:min(calc(100dvh - 2 * var(--space-6)), 840px)}
 .gr-dialog__foot{display:flex;justify-content:flex-end;gap:var(--space-2);padding:var(--space-4) var(--space-5) var(--space-5)}
 .gr-tooltip{position:absolute;z-index:40;padding:var(--space-1) var(--space-2);border-radius:var(--radius-6);
   background:var(--tooltip-bg);color:var(--tooltip-fg);font-size:var(--text-12);white-space:nowrap;

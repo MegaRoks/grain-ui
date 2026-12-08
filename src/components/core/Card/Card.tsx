@@ -1,7 +1,12 @@
 import * as React from 'react';
 import { cx } from '../../../utils/cx';
 
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CardProps extends React.HTMLAttributes<HTMLElement> {
+  /** button — кликабельная плитка (доска, список); a — ссылка-карточка: с href. */
+  as?: 'div' | 'button' | 'a' | 'li' | 'section' | 'article';
+  href?: string;
+  type?: 'button' | 'submit';
+  disabled?: boolean;
   /** flat — только hairline, default — shadow-sm, raised — shadow-md, inset — вдавленная поверхность: панель действий внутри другой карточки. */
   variant?: 'default' | 'flat' | 'raised' | 'inset';
   /** Hover-подъём и press-scale 0.995 — только для карточек-ссылок. */
@@ -11,17 +16,16 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /** Поверхность контента: белая заливка, радиус 10px, alpha-hairline + мягкая тень. */
-export const Card = React.forwardRef<HTMLDivElement, CardProps>(function Card(
-  { variant = 'default', interactive, divided, className, ...rest },
+export const Card = React.forwardRef<HTMLElement, CardProps>(function Card(
+  { as = 'div', variant = 'default', interactive, divided, className, type, ...rest },
   ref,
 ) {
-  return (
-    <div
-      ref={ref}
-      className={cx('gr-card', variant !== 'default' && 'gr-card--' + variant, interactive && 'gr-card--interactive', divided && 'gr-card--divided', className)}
-      {...rest}
-    />
-  );
+  return React.createElement(as, {
+    ref,
+    type: as === 'button' ? (type ?? 'button') : type,
+    className: cx('gr-card', variant !== 'default' && 'gr-card--' + variant, interactive && 'gr-card--interactive', divided && 'gr-card--divided', className),
+    ...rest,
+  });
 });
 
 export interface CardHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {

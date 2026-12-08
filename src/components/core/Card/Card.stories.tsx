@@ -26,3 +26,5 @@ export const Raised: Story = { args: { variant: 'raised' } };
 /** Вдавленная поверхность — панель внутри карточки или диалога (форма, ручные команды). */
 export const Inset: Story = { args: { variant: 'inset', divided: false } };
 export const Interactive: Story = { args: { interactive: true } };
+/** Кликабельная плитка: настоящая кнопка — фокус с клавиатуры и Enter из коробки. */
+export const AsButton: Story = { args: { as: 'button', interactive: true, divided: false } };

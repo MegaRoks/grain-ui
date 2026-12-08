@@ -16,6 +16,10 @@ export interface DialogProps {
   footer?: React.ReactNode;
   /** Максимальная ширина в px. 420 по умолчанию; 560 для форм. */
   width?: number;
+  /** tall — постоянная высота во весь экран (до 840px): окно не прыгает при смене вкладок, тело прокручивается. */
+  height?: 'auto' | 'tall';
+  /** Вкладки под заголовком: остаются на месте, прокручивается только тело. */
+  tabs?: React.ReactNode;
   /** position:absolute без портала и без блокировки прокрутки — для превью внутри фрейма. */
   inline?: boolean;
   /** Куда рендерить портал; по умолчанию document.body. */
@@ -39,7 +43,7 @@ export function Dialog(props: DialogProps) {
   );
 }
 
-function DialogLayer({ open, onClose, title, description, footer, width = 420, inline = false, closeLabel = 'Закрыть', children, state }: DialogProps & { state: string }) {
+function DialogLayer({ open, onClose, title, description, footer, width = 420, height = 'auto', tabs, inline = false, closeLabel = 'Закрыть', children, state }: DialogProps & { state: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const titleId = React.useId();
   const descId = React.useId();
@@ -59,7 +63,7 @@ function DialogLayer({ open, onClose, title, description, footer, width = 420, i
       <div
         ref={ref}
         tabIndex={-1}
-        className="gr-dialog"
+        className={height === 'tall' ? 'gr-dialog gr-dialog--tall' : 'gr-dialog'}
         data-state={state}
         role="dialog"
         aria-modal="true"
@@ -76,7 +80,8 @@ function DialogLayer({ open, onClose, title, description, footer, width = 420, i
               </button>
             ) : null}
           </div>
-          {description ? <p id={descId} className="gr-dialog__desc">{description}</p> : null}
+          {description ? <div id={descId} className="gr-dialog__desc">{description}</div> : null}
+          {tabs ? <div className="gr-dialog__tabs">{tabs}</div> : null}
         </div>
         {children ? <div className="gr-dialog__body">{children}</div> : null}
         {footer ? <div className="gr-dialog__foot">{footer}</div> : null}
