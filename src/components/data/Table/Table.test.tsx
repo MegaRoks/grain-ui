@@ -59,6 +59,13 @@ describe('Table', () => {
     await userEvent.click(all);
     expect(screen.getByRole('checkbox', { name: 'Выбрать api' })).not.toBeChecked();
   });
+  it('truncate: ячейка в одну строку, полный текст в title', () => {
+    render(<Table caption="Проекты" columns={[{ key: 'name', header: 'Проект', truncate: true }, columns[1]!]} rows={rows} rowKey="id" />);
+    const cell = screen.getByRole('cell', { name: 'grain-web' });
+    expect(cell).toHaveClass('gr-table__truncate');
+    expect(cell).toHaveAttribute('title', 'grain-web');
+    expect(screen.getByRole('cell', { name: /^1\s200$/ })).not.toHaveAttribute('title');
+  });
   it('пустое состояние и загрузка', () => {
     const { rerender } = render(<Table columns={columns} rows={[]} rowKey="id" empty="Проектов пока нет" />);
     expect(screen.getByText('Проектов пока нет')).toBeInTheDocument();
