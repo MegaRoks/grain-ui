@@ -13,7 +13,7 @@ describe('Box', () => {
     expect(ref.current).toBe(el);
   });
   it('flex — сам, если задан gap, направление или выравнивание; строка по умолчанию', () => {
-    render(<><Box gap={2} data-testid="a" /><Box direction="column" justify="between" align="center" data-testid="b" /></>);
+    render(<><Box gap={2} data-testid="a" /><Box direction="column" justify="between" align="center" alignSelf="start" data-testid="b" /></>);
     const a = screen.getByTestId('a');
     expect(a.style.display).toBe('flex');
     expect(a.style.flexDirection).toBe('row');
@@ -24,6 +24,7 @@ describe('Box', () => {
     expect(b.style.flexDirection).toBe('column');
     expect(b.style.justifyContent).toBe('space-between');
     expect(b.style.alignItems).toBe('center');
+    expect(b.style.alignSelf).toBe('flex-start');
   });
   it('зазор по осям отдельно', () => {
     render(<><Box rowGap={1} columnGap={3} data-testid="a" /><Box gap={2} columnGap={4} overflow="hidden" data-testid="b" /></>);
@@ -72,6 +73,14 @@ describe('Box', () => {
   it('style перекрывает свойства', () => {
     render(<Box gap={2} style={{ rowGap: '1px' }} data-testid="b" />);
     expect(screen.getByTestId('b').style.rowGap).toBe('1px');
+  });
+  it('размеры окна и страницы — токены и единицы окна', () => {
+    render(<Box h="screen" maxW="page" minH="full" mx="auto" data-testid="b" />);
+    const st = screen.getByTestId('b').style;
+    expect(st.height).toBe('100dvh');
+    expect(st.maxWidth).toBe('var(--page-max)');
+    expect(st.minHeight).toBe('100%');
+    expect(st.marginLeft).toBe('auto');
   });
   it('колонки разной ширины и акцентная рамка', () => {
     render(<Box columns={[136, 'auto', 'fill']} border="accent" bg="inverse" data-testid="b" />);

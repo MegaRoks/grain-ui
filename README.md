@@ -43,15 +43,15 @@ Peer dependencies: `react >= 18`, `react-dom >= 18`. Lucide comes with the kit (
 
 ## Components
 
-- **Layout:** Stack, Inline, Grid, GridItem, AppShell
-- **Core:** Icon, Button, IconButton, Badge, Tag, Card, Text, Quote
+- **Layout:** Box
+- **Core:** Icon, Button, IconButton, Badge, Counter, Tag, Card, Text, Link, Quote, Prose
 - **Forms:** Input, Textarea, Select, Checkbox, Radio, Switch, ChipGroup, ColorSwatches
 - **Navigation:** Tabs + TabPanel, Accordion + AccordionItem, Sidebar + SidebarSection + NavItem, BottomNav
-- **Data:** Table, DescriptionList, CodeBlock + Code, LineChart, BarChart, Sparkline, Heatmap, CalendarHeatmap, Avatar, AvatarGroup
+- **Data:** Table, List + ListItem, DescriptionList, CodeBlock + Code, LineChart, BarChart, Sparkline, Heatmap, CalendarHeatmap, Avatar, AvatarGroup
 - **Overlays:** Dialog, BottomSheet, Popover, Tooltip
-- **Feedback:** Toast, Callout, EmptyState, Spinner, Skeleton, LoadingRegion, Progress
+- **Feedback:** Toast, Spinner, Skeleton, LoadingRegion, Progress
 
-A complete example lives in the *Patterns/Dashboard* story.
+Grain UI ships primitives only. Composite pieces — page frame, kanban column, empty state, callout, KPI tile — are composed in the app from `Box`, `Text` and the rest. A complete example lives in the *Patterns/Dashboard* story.
 
 ## Structure
 

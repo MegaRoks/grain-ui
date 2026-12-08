@@ -1,6 +1,6 @@
 /* Text: тон, размер, насыщенность — отступы и раскладка остаются за Box/Stack. */
 .gr-text{margin:0}
-h1.gr-text,h2.gr-text,h3.gr-text,h4.gr-text{font-size:inherit;font-weight:inherit;line-height:var(--leading-snug)}
+:where(h1,h2,h3,h4).gr-text{font-size:inherit;font-weight:inherit;line-height:var(--leading-snug)}
 .gr-text--strong{color:var(--text-strong)}
 .gr-text--muted{color:var(--text-muted)}
 .gr-text--subtle{color:var(--text-subtle)}

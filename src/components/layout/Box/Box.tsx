@@ -1,16 +1,21 @@
 import * as React from 'react';
 import { cx } from '../../../utils/cx';
-import { space, type SpaceStep } from '../Stack/Stack';
 import './Box.css';
 
 type Polymorphic = { as?: keyof JSX.IntrinsicElements };
+
+/** Шаг шкалы отступов: соответствует токену --space-<step>. */
+export type SpaceStep = 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16 | 20;
+export const space = (s: SpaceStep) => 'var(--space-' + String(s).replace('.', '-') + ')';
 
 /** Поверхности — семантические токены: page/sunken — фон страницы, card/raised/inset — карточки, статусы — мягкие заливки. */
 export type BoxSurface = 'page' | 'sunken' | 'card' | 'raised' | 'inset' | 'selected' | 'accent' | 'success' | 'warning' | 'danger' | 'inverse';
 /** Колонка сетки: число — px, auto — по содержимому, fill — остаток. */
 export type BoxColumn = number | 'auto' | 'fill';
+export type BoxMargin = SpaceStep | 'auto';
 export type BoxLine = 'subtle' | 'default' | 'strong';
-export type BoxSize = number | 'full' | 'auto';
+/** Число — px, full — 100% родителя, screen — высота или ширина окна, page — ширина страницы (--page-max). */
+export type BoxSize = number | 'full' | 'auto' | 'screen' | 'page';
 
 const SURFACE: Record<BoxSurface, string> = {
   page: 'var(--bg-page)',
@@ -38,6 +43,8 @@ export interface BoxProps extends React.HTMLAttributes<HTMLElement>, Polymorphic
   rowGap?: SpaceStep;
   columnGap?: SpaceStep;
   align?: keyof typeof ALIGN;
+  /** Выравнивание себя поперёк оси родителя: плашка по ширине текста в колонке. */
+  alignSelf?: keyof typeof ALIGN;
   justify?: keyof typeof JUSTIFY;
   wrap?: boolean;
   /** Занять свободное место по главной оси родителя. */
@@ -49,7 +56,8 @@ export interface BoxProps extends React.HTMLAttributes<HTMLElement>, Polymorphic
   /** Сетка: столько колонок, сколько влезает при этой минимальной ширине, px. */
   minColumnWidth?: number;
   p?: SpaceStep; px?: SpaceStep; py?: SpaceStep; pt?: SpaceStep; pr?: SpaceStep; pb?: SpaceStep; pl?: SpaceStep;
-  m?: SpaceStep; mx?: SpaceStep; my?: SpaceStep; mt?: SpaceStep; mr?: SpaceStep; mb?: SpaceStep; ml?: SpaceStep;
+  /** auto — по центру по горизонтали (mx) или прижать к краю. */
+  m?: BoxMargin; mx?: BoxMargin; my?: BoxMargin; mt?: BoxMargin; mr?: BoxMargin; mb?: BoxMargin; ml?: BoxMargin;
   bg?: BoxSurface;
   /** Рамка — alpha-hairline тенью внутрь: не сдвигает раскладку и не срезается прокруткой. danger — красная. */
   border?: BoxLine | 'accent' | 'danger';
@@ -60,15 +68,20 @@ export interface BoxProps extends React.HTMLAttributes<HTMLElement>, Polymorphic
   radius?: keyof typeof RADIUS;
   shadow?: 'xs' | 'sm' | 'md' | 'lg';
   /** Число — px. */
-  w?: BoxSize; minW?: number; maxW?: BoxSize;
-  h?: BoxSize; minH?: number; maxH?: BoxSize;
+  w?: BoxSize; minW?: BoxSize; maxW?: BoxSize;
+  h?: BoxSize; minH?: BoxSize; maxH?: BoxSize;
   overflow?: 'auto' | 'hidden' | 'visible';
   overflowX?: 'auto' | 'hidden' | 'visible';
   overflowY?: 'auto' | 'hidden' | 'visible';
 }
 
-const size = (v: BoxSize | undefined) => (v === undefined ? undefined : v === 'full' ? '100%' : v === 'auto' ? 'auto' : v + 'px');
-const sp = (v: SpaceStep | undefined) => (v === undefined ? undefined : space(v));
+const SIZE = { full: '100%', auto: 'auto', page: 'var(--page-max)' } as const;
+const size = (v: BoxSize | undefined, screen: '100dvh' | '100vw') => {
+  if (v === undefined) return undefined;
+  if (typeof v === 'number') return v + 'px';
+  return v === 'screen' ? screen : SIZE[v];
+};
+const sp = (v: SpaceStep | 'auto' | undefined) => (v === undefined ? undefined : v === 'auto' ? 'auto' : space(v));
 const line = (v: BoxLine | undefined) => (v ? '1px solid var(--border-' + v + ')' : undefined);
 
 /**
@@ -77,7 +90,7 @@ const line = (v: BoxLine | undefined) => (v ? '1px solid var(--border-' + v + ')
  */
 export const Box = React.forwardRef<HTMLElement, BoxProps>(function Box(
   {
-    as = 'div', display, direction, gap, rowGap, columnGap, align, justify, wrap, grow, shrink, columns, minColumnWidth,
+    as = 'div', display, direction, gap, rowGap, columnGap, align, alignSelf, justify, wrap, grow, shrink, columns, minColumnWidth,
     p, px, py, pt, pr, pb, pl, m, mx, my, mt, mr, mb, ml,
     bg, border, borderTop, borderBottom, radius, shadow,
     w, minW, maxW, h, minH, maxH, overflow, overflowX, overflowY,
@@ -105,6 +118,7 @@ export const Box = React.forwardRef<HTMLElement, BoxProps>(function Box(
       rowGap: sp(rowGap ?? gap),
       columnGap: sp(columnGap ?? gap),
       alignItems: align ? ALIGN[align] : undefined,
+      alignSelf: alignSelf ? ALIGN[alignSelf] : undefined,
       justifyContent: justify ? JUSTIFY[justify] : undefined,
       flexWrap: wrap ? 'wrap' : undefined,
       flexGrow: grow ? 1 : undefined,
@@ -119,8 +133,8 @@ export const Box = React.forwardRef<HTMLElement, BoxProps>(function Box(
       borderTop: line(borderTop),
       borderBottom: line(borderBottom),
       borderRadius: radius ? RADIUS[radius] : undefined,
-      width: size(w), minWidth: minW === undefined ? undefined : minW + 'px', maxWidth: size(maxW),
-      height: size(h), minHeight: minH === undefined ? undefined : minH + 'px', maxHeight: size(maxH),
+      width: size(w, '100vw'), minWidth: size(minW, '100vw'), maxWidth: size(maxW, '100vw'),
+      height: size(h, '100dvh'), minHeight: size(minH, '100dvh'), maxHeight: size(maxH, '100dvh'),
       overflowX: overflowX ?? overflow, overflowY: overflowY ?? overflow,
       ...style,
     },

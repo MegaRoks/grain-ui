@@ -10,22 +10,35 @@ Motion-first React UI kit. Принципы анимации: короткие �
 ## Установка
 
 ```bash
-npm i github:MegaRoks/grain-ui lucide-react
+npm i github:MegaRoks/grain-ui#v0.6.0
 ```
 
 ```tsx
 import 'grain-ui/fonts.css';
 import 'grain-ui/styles.css';
-import { Button } from 'grain-ui';
-import { Rocket } from 'lucide-react';
+import { Box, Button, Text } from 'grain-ui';
+import { Rocket } from 'grain-ui/icons';
 
-<Button variant="solid" iconStart={Rocket}>Задеплоить</Button>
+<Box align="center" gap={3}>
+  <Text tone="muted">grain-web</Text>
+  <Button variant="solid" iconStart={Rocket}>Задеплоить</Button>
+</Box>
 ```
+
+## Только примитивы
+
+В ките — примитивы: `Box` (раскладка, отступы, фон, рамка, размеры — свойствами со значениями токенов),
+`Text`, `Link`, кнопки, поля, `List`, `Table`, оверлеи, графики. Составное — каркас страницы,
+колонка канбана, раздел, плашка, плитка метрики — собирается в приложении из них: примеры в
+*Layout/Box* и *Patterns/Dashboard*. Не хватает возможности — нужно свойство примитива,
+а не новый составной компонент.
+
+Тег задаёт `as`: `<Box as="section">`, `<Text as="h3">`.
 
 ## Структура
 
 - **Foundations** — токены (цвет, отступы, радиусы, тени, motion). Читаются прямо из CSS, поэтому новые токены появляются здесь автоматически.
 - **Layout / Core / Forms / Navigation / Data / Overlays / Feedback** — компоненты.
-- **Patterns** — собранные экраны (дашборд).
+- **Patterns** — собранные из примитивов экраны (дашборд).
 
 Новый компонент: `npm run new -- Accordion --group navigation`.
