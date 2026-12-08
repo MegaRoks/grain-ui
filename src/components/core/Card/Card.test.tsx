@@ -32,4 +32,8 @@ describe('Card', () => {
     el.click();
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+  it('highlight — цветная рамка', () => {
+    render(<Card highlight="accent">работает</Card>);
+    expect(screen.getByText('работает')).toHaveClass('gr-card--hl-accent');
+  });
 });

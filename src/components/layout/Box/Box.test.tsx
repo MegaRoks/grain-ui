@@ -17,11 +17,25 @@ describe('Box', () => {
     const a = screen.getByTestId('a');
     expect(a.style.display).toBe('flex');
     expect(a.style.flexDirection).toBe('row');
-    expect(a.style.gap).toBe('var(--space-2)');
+    // gap — длинными свойствами: пустое длинное рядом с сокращением стёрло бы его в браузере
+    expect(a.style.rowGap).toBe('var(--space-2)');
+    expect(a.style.columnGap).toBe('var(--space-2)');
     const b = screen.getByTestId('b');
     expect(b.style.flexDirection).toBe('column');
     expect(b.style.justifyContent).toBe('space-between');
     expect(b.style.alignItems).toBe('center');
+  });
+  it('зазор по осям отдельно', () => {
+    render(<><Box rowGap={1} columnGap={3} data-testid="a" /><Box gap={2} columnGap={4} overflow="hidden" data-testid="b" /></>);
+    const b = screen.getByTestId('b');
+    expect(b.style.rowGap).toBe('var(--space-2)');
+    expect(b.style.columnGap).toBe('var(--space-4)');
+    expect(b.style.overflowX).toBe('hidden');
+    expect(b.style.overflowY).toBe('hidden');
+    const a = screen.getByTestId('a');
+    expect(a.style.display).toBe('flex');
+    expect(a.style.rowGap).toBe('var(--space-1)');
+    expect(a.style.columnGap).toBe('var(--space-3)');
   });
   it('сетка — по колонкам или минимальной ширине', () => {
     render(<><Box columns={3} data-testid="a" /><Box minColumnWidth={200} data-testid="b" /></>);
@@ -56,7 +70,14 @@ describe('Box', () => {
     expect(s.overflowY).toBe('auto');
   });
   it('style перекрывает свойства', () => {
-    render(<Box gap={2} style={{ gap: '1px' }} data-testid="b" />);
-    expect(screen.getByTestId('b').style.gap).toBe('1px');
+    render(<Box gap={2} style={{ rowGap: '1px' }} data-testid="b" />);
+    expect(screen.getByTestId('b').style.rowGap).toBe('1px');
+  });
+  it('колонки разной ширины и акцентная рамка', () => {
+    render(<Box columns={[136, 'auto', 'fill']} border="accent" bg="inverse" data-testid="b" />);
+    const s = screen.getByTestId('b').style;
+    expect(s.gridTemplateColumns).toBe('136px auto minmax(0, 1fr)');
+    expect(s.boxShadow).toBe('inset 0 0 0 1px var(--border-accent)');
+    expect(s.background).toBe('var(--action-solid)');
   });
 });

@@ -13,17 +13,19 @@ export interface CardProps extends React.HTMLAttributes<HTMLElement> {
   interactive?: boolean;
   /** Линия под шапкой. */
   divided?: boolean;
+  /** Цветная рамка поверх тени: accent — идёт работа, выбрано; danger — ошибка. */
+  highlight?: 'accent' | 'danger';
 }
 
 /** Поверхность контента: белая заливка, радиус 10px, alpha-hairline + мягкая тень. */
 export const Card = React.forwardRef<HTMLElement, CardProps>(function Card(
-  { as = 'div', variant = 'default', interactive, divided, className, type, ...rest },
+  { as = 'div', variant = 'default', interactive, divided, highlight, className, type, ...rest },
   ref,
 ) {
   return React.createElement(as, {
     ref,
     type: as === 'button' ? (type ?? 'button') : type,
-    className: cx('gr-card', variant !== 'default' && 'gr-card--' + variant, interactive && 'gr-card--interactive', divided && 'gr-card--divided', className),
+    className: cx('gr-card', variant !== 'default' && 'gr-card--' + variant, interactive && 'gr-card--interactive', divided && 'gr-card--divided', highlight && 'gr-card--hl-' + highlight, className),
     ...rest,
   });
 });

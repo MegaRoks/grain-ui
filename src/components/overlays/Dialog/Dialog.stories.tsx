@@ -40,6 +40,7 @@ export const TallWithTabs: Story = {
           open={open}
           onClose={() => setOpen(false)}
           height="tall"
+          scrollKey={tab}
           tabs={<Tabs variant="underline" value={tab} onChange={setTab} items={[{ value: 'overview', label: 'Обзор' }, { value: 'log', label: 'Журнал' }]} />}
         >
           {Array.from({ length: tab === 'overview' ? 40 : 3 }, (_, i) => <Text as="p" key={i}>Строка {i + 1}</Text>)}

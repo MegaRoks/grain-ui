@@ -20,4 +20,13 @@ describe('Link', () => {
     render(<Link ref={ref} href="/c" tone="inherit" mono>c</Link>);
     expect(ref.current).toHaveClass('gr-link--inherit', 'gr-link--mono');
   });
+  it('as="button" — действие, которое выглядит ссылкой', () => {
+    const onClick = vi.fn();
+    render(<Link as="button" mono onClick={onClick}>VKDOC-1</Link>);
+    const el = screen.getByRole('button', { name: 'VKDOC-1' });
+    expect(el).toHaveAttribute('type', 'button');
+    expect(el).toHaveClass('gr-link', 'gr-link--button', 'gr-link--mono');
+    el.click();
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
 });

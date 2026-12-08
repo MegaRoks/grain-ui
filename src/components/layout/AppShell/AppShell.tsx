@@ -16,6 +16,8 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   onSidebarOpenChange?: (open: boolean) => void;
   /** Ограничить ширину контента токеном --page-max. */
   contained?: boolean;
+  /** Без полей и во всю высоту под шапкой: доски и редакторы, у которых своя прокрутка. */
+  flush?: boolean;
   /** Подпись кнопки меню, которая появляется в шапке на мобильных. */
   menuLabel?: string;
 }
@@ -36,7 +38,7 @@ const useMedia = (q: string) => {
 };
 
 /** Каркас дашборда: сайдбар + шапка + прокручиваемый контент. Ссылка «К содержимому» для клавиатуры. */
-export function AppShell({ sidebar, header, sidebarOpen = false, onSidebarOpenChange, contained, menuLabel = 'Открыть меню', children, className, ...rest }: AppShellProps) {
+export function AppShell({ sidebar, header, sidebarOpen = false, onSidebarOpenChange, contained, flush, menuLabel = 'Открыть меню', children, className, ...rest }: AppShellProps) {
   const mobile = useMedia(MOBILE);
   const drawer = mobile && sidebarOpen;
   const panelRef = React.useRef<HTMLDivElement>(null);
@@ -53,7 +55,7 @@ export function AppShell({ sidebar, header, sidebarOpen = false, onSidebarOpenCh
   }, [drawer, layer, onSidebarOpenChange]);
 
   return (
-    <div className={cx('gr-shell', className)} data-mobile={mobile || undefined} {...rest}>
+    <div className={cx('gr-shell', flush && 'gr-shell--flush', className)} data-mobile={mobile || undefined} {...rest}>
       <a className="gr-shell__skip" href={'#' + mainId}>К содержимому</a>
       {sidebar ? (
         <>
@@ -78,7 +80,7 @@ export function AppShell({ sidebar, header, sidebarOpen = false, onSidebarOpenCh
             {header}
           </header>
         ) : null}
-        <main id={mainId} tabIndex={-1} className={cx('gr-shell__main', contained && 'gr-shell__main--contained')}>{children}</main>
+        <main id={mainId} tabIndex={-1} className={cx('gr-shell__main', contained && 'gr-shell__main--contained', flush && 'gr-shell__main--flush')}>{children}</main>
       </div>
     </div>
   );

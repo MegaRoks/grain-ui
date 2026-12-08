@@ -8,6 +8,7 @@ h1.gr-text,h2.gr-text,h3.gr-text,h4.gr-text{font-size:inherit;font-weight:inheri
 .gr-text--success{color:var(--status-success-fg)}
 .gr-text--warning{color:var(--status-warning-fg)}
 .gr-text--danger{color:var(--text-danger)}
+.gr-text--inverse{color:var(--text-inverse)}
 .gr-text--xs{font-size:var(--text-11)}
 .gr-text--sm{font-size:var(--text-12)}
 .gr-text--md{font-size:var(--text-13)}
@@ -19,3 +20,8 @@ h1.gr-text,h2.gr-text,h3.gr-text,h4.gr-text{font-size:inherit;font-weight:inheri
 .gr-text--semibold{font-weight:var(--weight-semibold)}
 .gr-text--mono{font-family:var(--font-mono);overflow-wrap:anywhere}
 .gr-text--clamp{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.gr-text--tabular{font-variant-numeric:tabular-nums}
+.gr-text--caps{text-transform:uppercase;letter-spacing:var(--tracking-caps)}
+.gr-text--lines{white-space:pre-wrap}
+.gr-text--nowrap{white-space:nowrap}
+.gr-text--break{overflow-wrap:anywhere}

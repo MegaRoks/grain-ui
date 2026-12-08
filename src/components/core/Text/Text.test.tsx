@@ -31,4 +31,8 @@ describe('Text', () => {
     expect(el).toHaveClass('gr-text--clamp');
     expect(el.style.webkitLineClamp).toBe('2');
   });
+  it('цифры одной ширины, капитель, переносы строк, без переноса', () => {
+    render(<Text tabular caps preserveLines nowrap breakAnywhere tone="inverse">f</Text>);
+    expect(screen.getByText('f')).toHaveClass('gr-text--tabular', 'gr-text--caps', 'gr-text--lines', 'gr-text--nowrap', 'gr-text--break', 'gr-text--inverse');
+  });
 });

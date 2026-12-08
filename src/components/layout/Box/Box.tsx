@@ -6,7 +6,9 @@ import './Box.css';
 type Polymorphic = { as?: keyof JSX.IntrinsicElements };
 
 /** Поверхности — семантические токены: page/sunken — фон страницы, card/raised/inset — карточки, статусы — мягкие заливки. */
-export type BoxSurface = 'page' | 'sunken' | 'card' | 'raised' | 'inset' | 'selected' | 'accent' | 'success' | 'warning' | 'danger';
+export type BoxSurface = 'page' | 'sunken' | 'card' | 'raised' | 'inset' | 'selected' | 'accent' | 'success' | 'warning' | 'danger' | 'inverse';
+/** Колонка сетки: число — px, auto — по содержимому, fill — остаток. */
+export type BoxColumn = number | 'auto' | 'fill';
 export type BoxLine = 'subtle' | 'default' | 'strong';
 export type BoxSize = number | 'full' | 'auto';
 
@@ -21,6 +23,7 @@ const SURFACE: Record<BoxSurface, string> = {
   success: 'var(--status-success-bg)',
   warning: 'var(--status-warning-bg)',
   danger: 'var(--status-danger-bg)',
+  inverse: 'var(--action-solid)',
 };
 const RADIUS = { sm: 'var(--radius-control)', md: 'var(--radius-card)', lg: 'var(--radius-overlay)', full: 'var(--radius-full)' } as const;
 const JUSTIFY = { start: 'flex-start', center: 'center', end: 'flex-end', between: 'space-between', around: 'space-around' } as const;
@@ -31,6 +34,9 @@ export interface BoxProps extends React.HTMLAttributes<HTMLElement>, Polymorphic
   display?: 'block' | 'flex' | 'grid' | 'inline' | 'inline-flex' | 'none';
   direction?: 'row' | 'column';
   gap?: SpaceStep;
+  /** Отдельно по осям: между строками и между столбцами — перекрывают gap. */
+  rowGap?: SpaceStep;
+  columnGap?: SpaceStep;
   align?: keyof typeof ALIGN;
   justify?: keyof typeof JUSTIFY;
   wrap?: boolean;
@@ -38,15 +44,15 @@ export interface BoxProps extends React.HTMLAttributes<HTMLElement>, Polymorphic
   grow?: boolean;
   /** false — не сжиматься (колонки фиксированной ширины в горизонтальной ленте). */
   shrink?: boolean;
-  /** Сетка: фиксированное число колонок. */
-  columns?: number;
+  /** Сетка: число равных колонок или ширина каждой — [136, 'auto', 'fill']. */
+  columns?: number | BoxColumn[];
   /** Сетка: столько колонок, сколько влезает при этой минимальной ширине, px. */
   minColumnWidth?: number;
   p?: SpaceStep; px?: SpaceStep; py?: SpaceStep; pt?: SpaceStep; pr?: SpaceStep; pb?: SpaceStep; pl?: SpaceStep;
   m?: SpaceStep; mx?: SpaceStep; my?: SpaceStep; mt?: SpaceStep; mr?: SpaceStep; mb?: SpaceStep; ml?: SpaceStep;
   bg?: BoxSurface;
   /** Рамка — alpha-hairline тенью внутрь: не сдвигает раскладку и не срезается прокруткой. danger — красная. */
-  border?: BoxLine | 'danger';
+  border?: BoxLine | 'accent' | 'danger';
   /** Разделители — линия сверху или снизу. */
   borderTop?: BoxLine;
   borderBottom?: BoxLine;
@@ -71,7 +77,7 @@ const line = (v: BoxLine | undefined) => (v ? '1px solid var(--border-' + v + ')
  */
 export const Box = React.forwardRef<HTMLElement, BoxProps>(function Box(
   {
-    as = 'div', display, direction, gap, align, justify, wrap, grow, shrink, columns, minColumnWidth,
+    as = 'div', display, direction, gap, rowGap, columnGap, align, justify, wrap, grow, shrink, columns, minColumnWidth,
     p, px, py, pt, pr, pb, pl, m, mx, my, mt, mr, mb, ml,
     bg, border, borderTop, borderBottom, radius, shadow,
     w, minW, maxW, h, minH, maxH, overflow, overflowX, overflowY,
@@ -80,10 +86,11 @@ export const Box = React.forwardRef<HTMLElement, BoxProps>(function Box(
   ref,
 ) {
   const grid = columns !== undefined || minColumnWidth !== undefined;
-  const flex = direction !== undefined || gap !== undefined || align !== undefined || justify !== undefined || wrap;
+  const flex = direction !== undefined || gap !== undefined || rowGap !== undefined || columnGap !== undefined || align !== undefined || justify !== undefined || wrap;
   const shown = display ?? (grid ? 'grid' : flex ? 'flex' : undefined);
   const template = minColumnWidth !== undefined
     ? 'repeat(auto-fill, minmax(min(' + minColumnWidth + 'px, 100%), 1fr))'
+    : Array.isArray(columns) ? columns.map((c) => (c === 'fill' ? 'minmax(0, 1fr)' : c === 'auto' ? 'auto' : c + 'px')).join(' ')
     : columns !== undefined ? 'repeat(' + columns + ', minmax(0, 1fr))' : undefined;
   const shadows = [
     shadow ? 'var(--shadow-' + shadow + ')' : null,
@@ -95,14 +102,16 @@ export const Box = React.forwardRef<HTMLElement, BoxProps>(function Box(
     style: {
       display: shown,
       flexDirection: shown === 'flex' || shown === 'inline-flex' ? direction ?? 'row' : undefined,
-      gap: sp(gap),
+      rowGap: sp(rowGap ?? gap),
+      columnGap: sp(columnGap ?? gap),
       alignItems: align ? ALIGN[align] : undefined,
       justifyContent: justify ? JUSTIFY[justify] : undefined,
       flexWrap: wrap ? 'wrap' : undefined,
       flexGrow: grow ? 1 : undefined,
       flexShrink: shrink === false ? 0 : undefined,
       gridTemplateColumns: template,
-      // только длинные свойства: сокращение рядом с ними React ругает при перерисовке
+      // только длинные свойства (и у gap, overflow): React пишет '' на месте undefined, и пустое длинное
+      // стирает свою часть сокращения — gap с rowGap: undefined в браузере пропадал
       paddingTop: sp(pt ?? py ?? p), paddingBottom: sp(pb ?? py ?? p), paddingLeft: sp(pl ?? px ?? p), paddingRight: sp(pr ?? px ?? p),
       marginTop: sp(mt ?? my ?? m), marginBottom: sp(mb ?? my ?? m), marginLeft: sp(ml ?? mx ?? m), marginRight: sp(mr ?? mx ?? m),
       background: bg ? SURFACE[bg] : undefined,
@@ -112,7 +121,7 @@ export const Box = React.forwardRef<HTMLElement, BoxProps>(function Box(
       borderRadius: radius ? RADIUS[radius] : undefined,
       width: size(w), minWidth: minW === undefined ? undefined : minW + 'px', maxWidth: size(maxW),
       height: size(h), minHeight: minH === undefined ? undefined : minH + 'px', maxHeight: size(maxH),
-      overflow, overflowX, overflowY,
+      overflowX: overflowX ?? overflow, overflowY: overflowY ?? overflow,
       ...style,
     },
     ...rest,

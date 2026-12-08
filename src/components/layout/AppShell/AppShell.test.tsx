@@ -22,4 +22,10 @@ describe('AppShell', () => {
     rerender(<AppShell sidebar={<button>Пункт</button>} sidebarOpen>x</AppShell>);
     expect(screen.getByRole('dialog', { name: 'Навигация' })).toHaveAttribute('aria-modal', 'true');
   });
+  it('flush — без полей и во всю высоту: для досок со своей прокруткой', () => {
+    setMobile(false);
+    const { container } = render(<AppShell header="Доска" flush>Колонки</AppShell>);
+    expect(container.firstElementChild).toHaveClass('gr-shell--flush');
+    expect(screen.getByRole('main')).toHaveClass('gr-shell__main--flush');
+  });
 });

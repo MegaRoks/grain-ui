@@ -80,4 +80,11 @@ describe('Dialog', () => {
     expect(screen.getByRole('tablist').closest('.gr-dialog__head')).not.toBeNull();
     expect(screen.getByText('Тело')).toHaveClass('gr-dialog__body');
   });
+  it('scrollKey сменился — тело наверх', () => {
+    const { rerender } = render(<Dialog open title="Т" scrollKey="a">Тело</Dialog>);
+    const body = screen.getByText('Тело');
+    body.scrollTop = 120;
+    rerender(<Dialog open title="Т" scrollKey="b">Тело</Dialog>);
+    expect(body.scrollTop).toBe(0);
+  });
 });
