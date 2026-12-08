@@ -7,6 +7,8 @@
 .gr-table td{height:44px;padding:0 var(--space-3);box-shadow:inset 0 -1px 0 var(--border-subtle);vertical-align:middle}
 .gr-table tbody tr:last-child td{box-shadow:none}
 .gr-table--compact td{height:34px}
+.gr-table td.gr-table__truncate{max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr-table__truncate>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gr-table--compact th{height:32px}
 .gr-table th:first-child,.gr-table td:first-child{padding-left:var(--space-4)}
 .gr-table th:last-child,.gr-table td:last-child{padding-right:var(--space-4)}

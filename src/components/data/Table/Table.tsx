@@ -20,6 +20,8 @@ export interface TableColumn<T> {
   /** Числа и суммы — вправо. */
   align?: 'left' | 'center' | 'right';
   width?: number | string;
+  /** Одна строка с многоточием: колонка берёт остаток ширины, полный текст — в title. */
+  truncate?: boolean;
 }
 
 export interface TableProps<T> {
@@ -169,11 +171,15 @@ export function Table<T>({
                       <Checkbox aria-label={selectRowLabel(row)} checked={isSel} onChange={() => toggleRow(k)} />
                     </td>
                   ) : null}
-                  {columns.map((c) => (
-                    <td key={c.key} style={{ textAlign: c.align }}>
-                      {c.cell ? c.cell(row, i) : String((row as Record<string, unknown>)[c.key] ?? '')}
-                    </td>
-                  ))}
+                  {columns.map((c) => {
+                    const content = c.cell ? c.cell(row, i) : String((row as Record<string, unknown>)[c.key] ?? '');
+                    const title = c.truncate && (typeof content === 'string' || typeof content === 'number') ? String(content) : undefined;
+                    return (
+                      <td key={c.key} className={c.truncate ? 'gr-table__truncate' : undefined} title={title} style={{ textAlign: c.align }}>
+                        {content}
+                      </td>
+                    );
+                  })}
                 </tr>
               );
             })

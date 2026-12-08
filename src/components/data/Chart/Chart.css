@@ -1,8 +1,11 @@
-.gr-chart{display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
+.gr-chart{position:relative;display:flex;flex-direction:column;gap:var(--space-2);min-width:0}
 .gr-chart__legend{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);font-size:var(--text-12);color:var(--text-muted)}
 .gr-chart__legend span{display:inline-flex;align-items:center;gap:var(--space-1-5)}
 .gr-chart__legend i,.gr-chart__tip-row i{width:8px;height:8px;border-radius:2px;flex:none}
 .gr-chart__plot{position:relative;width:100%;min-width:0}
+.gr-chart--fill{height:100%}
+.gr-chart--fill .gr-chart__plot{flex:1 1 auto}
+.gr-chart--fill .gr-chart__svg{position:absolute;inset:0}
 .gr-chart__svg{display:block;overflow:visible;outline:none;border-radius:var(--radius-6);touch-action:pan-y}
 .gr-chart__svg:focus-visible{box-shadow:var(--focus-ring)}
 .gr-chart__grid{stroke:var(--chart-grid);stroke-width:1;shape-rendering:crispEdges}
