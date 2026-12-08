@@ -17,7 +17,10 @@ interface BaseChartProps<T extends Datum> {
   /** Ключ подписи по оси X. */
   x: keyof T & string;
   series: ChartSeries[];
+  /** Высота области графика; с fill — минимальная. */
   height?: number;
+  /** Растянуть на высоту контейнера (ячейка сетки, карточка рядом с более высокой). */
+  fill?: boolean;
   /** Формат значений по Y и в подсказке. */
   valueFormat?: (v: number) => string;
   /** Формат подписей по X. */
@@ -60,7 +63,7 @@ function useChart<T extends Datum>(p: BaseChartProps<T>, band: boolean) {
   const y0 = ticks[0];
   const y1 = ticks[ticks.length - 1];
   const W = Math.max(size.width, 120);
-  const H = p.height ?? 240;
+  const H = p.fill ? Math.max(size.height, p.height ?? 240) : (p.height ?? 240);
   const iw = W - M.left - M.right;
   const ih = H - M.top - M.bottom;
   const sy = (v: number) => M.top + ih - ((v - y0) / (y1 - y0)) * ih;
@@ -149,9 +152,9 @@ export function LineChart<T extends Datum>(props: LineChartProps<T>) {
   const { data, series, area, className, style, label } = props;
   const gradId = React.useId().replace(/:/g, '');
   return (
-    <div className={cx('gr-chart', className)} style={style}>
+    <div className={cx('gr-chart', props.fill && 'gr-chart--fill', className)} style={style}>
       {c.legend}
-      <div ref={c.ref} className="gr-chart__plot">
+      <div ref={c.ref} className="gr-chart__plot" style={props.fill ? { minHeight: props.height ?? 240 } : undefined}>
         <svg width={c.W} height={c.H} role="img" aria-label={label} tabIndex={0} className="gr-chart__svg" {...c.handlers}>
           {c.grid}
           {series.map((s, si) => {
@@ -201,9 +204,9 @@ export function BarChart<T extends Datum>(props: BaseChartProps<T>) {
   const gap = series.length > 1 ? 2 : 0;
   const barW = Math.max(2, (groupW - gap * (series.length - 1)) / series.length);
   return (
-    <div className={cx('gr-chart', className)} style={style}>
+    <div className={cx('gr-chart', props.fill && 'gr-chart--fill', className)} style={style}>
       {c.legend}
-      <div ref={c.ref} className="gr-chart__plot">
+      <div ref={c.ref} className="gr-chart__plot" style={props.fill ? { minHeight: props.height ?? 240 } : undefined}>
         <svg width={c.W} height={c.H} role="img" aria-label={label} tabIndex={0} className="gr-chart__svg" {...c.handlers}>
           {c.grid}
           {c.active !== null ? <rect aria-hidden="true" className="gr-chart__band" x={c.sx(c.active) - c.bw / 2} y={8} width={c.bw} height={c.ih} /> : null}

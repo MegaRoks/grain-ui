@@ -36,6 +36,12 @@ describe('Chart', () => {
     const { container } = render(<BarChart label="Деплои" data={data} x="day" series={series} />);
     expect(container.querySelectorAll('.gr-chart__bar')).toHaveLength(6);
   });
+  it('fill: растягивается на контейнер, height — минимум', () => {
+    const { container } = render(<BarChart label="Деплои" data={data} x="day" series={series} fill height={180} />);
+    expect(container.querySelector('.gr-chart')).toHaveClass('gr-chart--fill');
+    expect(container.querySelector('.gr-chart__plot')).toHaveStyle({ minHeight: '180px' });
+    expect(screen.getByRole('img', { name: 'Деплои' })).toHaveAttribute('height', '180');
+  });
   it('Sparkline — img с подписью', () => {
     render(<Sparkline data={[1, 3, 2, 5]} label="Рост" />);
     expect(screen.getByRole('img', { name: 'Рост' })).toBeInTheDocument();
