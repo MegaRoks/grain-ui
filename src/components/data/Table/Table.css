@@ -14,7 +14,7 @@
 .gr-table th:last-child,.gr-table td:last-child{padding-right:var(--space-4)}
 .gr-table tbody tr{transition:background-color var(--duration-hover) var(--ease-hover)}
 .gr-table tbody tr[data-selected]{background:var(--surface-selected)}
-@media (hover:hover) and (pointer:fine){.gr-table tbody tr:not([aria-hidden]):hover{background:var(--surface-hover)}
+@media (hover:hover) and (pointer:fine){.gr-table tbody tr:not([aria-hidden]):not([data-empty]):hover{background:var(--surface-hover)}
   .gr-table tbody tr[data-selected]:hover{background:var(--surface-selected)}}
 .gr-table__check{width:40px;padding-right:0!important}
 .gr-table__check .gr-check{vertical-align:middle}

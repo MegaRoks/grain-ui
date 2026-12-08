@@ -104,7 +104,7 @@ export function Heatmap({
                     data-active={isActive || undefined}
                     className="gr-heatmap__cell"
                     style={{ background: fill(lvl), width: cellSize, height: cellSize }}
-                    onPointerEnter={() => setActive([r, c])}
+                    onPointerEnter={v == null ? undefined : () => setActive([r, c])}
                   />
                 );
               })}
