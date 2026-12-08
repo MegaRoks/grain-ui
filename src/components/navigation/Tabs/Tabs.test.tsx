@@ -20,6 +20,11 @@ function WithPanels() {
 }
 
 describe('Tabs', () => {
+  it('countHint — подсказка, что считает число на вкладке', () => {
+    render(<Tabs items={[{ value: 'a', label: 'Ревью', count: 1, countHint: 'ждут вашего хода' }, { value: 'b', label: 'Журнал' }]} />);
+    expect(screen.getByRole('tab', { name: /Ревью/ })).toHaveAttribute('title', 'ждут вашего хода');
+    expect(screen.getByRole('tab', { name: 'Журнал' })).not.toHaveAttribute('title');
+  });
   it('первая вкладка выбрана по умолчанию', () => {
     render(<Tabs items={['a', 'b']} />);
     expect(screen.getByRole('tab', { name: 'a' })).toHaveAttribute('aria-selected', 'true');

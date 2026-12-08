@@ -2,7 +2,15 @@ import * as React from 'react';
 import { cx } from '../../../utils/cx';
 import { Icon, type IconSource } from '../../core/Icon';
 
-export interface TabItem { value: string; label: React.ReactNode; icon?: IconSource; count?: number; disabled?: boolean }
+export interface TabItem {
+  value: string;
+  label: React.ReactNode;
+  icon?: IconSource;
+  count?: number;
+  /** Что считает count — подсказка при наведении на вкладку. */
+  countHint?: string;
+  disabled?: boolean;
+}
 
 export interface TabsProps {
   items: Array<string | TabItem>;
@@ -93,6 +101,7 @@ export function Tabs({ items, value, defaultValue, onChange, variant = 'segmente
             disabled={item.disabled}
             tabIndex={selected ? 0 : -1}
             className="gr-tabs__tab"
+            title={item.count !== undefined ? item.countHint : undefined}
             onClick={() => select(item.value)}
           >
             {item.icon ? <Icon name={item.icon} size={14} /> : null}
