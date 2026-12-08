@@ -51,6 +51,8 @@ export interface BoxProps extends React.HTMLAttributes<HTMLElement>, Polymorphic
   grow?: boolean;
   /** false — не сжиматься (колонки фиксированной ширины в горизонтальной ленте). */
   shrink?: boolean;
+  /** Исходный размер по главной оси. 0 вместе с grow — соседи делят место поровну, а не по содержимому. */
+  basis?: BoxSize;
   /** Сетка: число равных колонок или ширина каждой — [136, 'auto', 'fill']. */
   columns?: number | BoxColumn[];
   /** Сетка: столько колонок, сколько влезает при этой минимальной ширине, px. */
@@ -90,7 +92,7 @@ const line = (v: BoxLine | undefined) => (v ? '1px solid var(--border-' + v + ')
  */
 export const Box = React.forwardRef<HTMLElement, BoxProps>(function Box(
   {
-    as = 'div', display, direction, gap, rowGap, columnGap, align, alignSelf, justify, wrap, grow, shrink, columns, minColumnWidth,
+    as = 'div', display, direction, gap, rowGap, columnGap, align, alignSelf, justify, wrap, grow, shrink, basis, columns, minColumnWidth,
     p, px, py, pt, pr, pb, pl, m, mx, my, mt, mr, mb, ml,
     bg, border, borderTop, borderBottom, radius, shadow,
     w, minW, maxW, h, minH, maxH, overflow, overflowX, overflowY,
@@ -123,6 +125,7 @@ export const Box = React.forwardRef<HTMLElement, BoxProps>(function Box(
       flexWrap: wrap ? 'wrap' : undefined,
       flexGrow: grow ? 1 : undefined,
       flexShrink: shrink === false ? 0 : undefined,
+      flexBasis: size(basis, '100vw'),
       gridTemplateColumns: template,
       // только длинные свойства (и у gap, overflow): React пишет '' на месте undefined, и пустое длинное
       // стирает свою часть сокращения — gap с rowGap: undefined в браузере пропадал
