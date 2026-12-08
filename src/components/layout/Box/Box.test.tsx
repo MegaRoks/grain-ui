@@ -70,6 +70,12 @@ describe('Box', () => {
     expect(s.flexGrow).toBe('1');
     expect(s.overflowY).toBe('auto');
   });
+  it('basis 0 с grow — соседи делят место поровну', () => {
+    render(<Box grow basis={0} data-testid="b" />);
+    const s = screen.getByTestId('b').style;
+    expect(s.flexGrow).toBe('1');
+    expect(s.flexBasis).toBe('0px');
+  });
   it('style перекрывает свойства', () => {
     render(<Box gap={2} style={{ rowGap: '1px' }} data-testid="b" />);
     expect(screen.getByTestId('b').style.rowGap).toBe('1px');
