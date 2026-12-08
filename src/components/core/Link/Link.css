@@ -1,0 +1,12 @@
+/* Link: цвет — токен ссылки, подчёркивание — только при наведении. */
+.gr-link{color:var(--link);text-decoration:none;border-radius:var(--radius-2);
+  transition:color var(--duration-hover) var(--ease-hover)}
+.gr-link:focus-visible{outline:none;box-shadow:var(--ring-focus)}
+.gr-link--button{padding:0;border:0;background:none;font:inherit;cursor:pointer;text-align:inherit}
+.gr-link--inherit{color:inherit}
+.gr-link--muted{color:var(--text-muted)}
+.gr-link--mono{font-family:var(--font-mono)}
+@media (hover:hover) and (pointer:fine){
+  .gr-link:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:2px}
+  .gr-link--inherit:hover,.gr-link--muted:hover{color:inherit}
+}

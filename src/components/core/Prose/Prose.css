@@ -1,0 +1,20 @@
+/* Prose: типографика чужого HTML. Только семантические токены. */
+.gr-prose{font-size:var(--text-13);line-height:var(--leading-relaxed);overflow-wrap:anywhere;color:var(--text-body)}
+.gr-prose>:first-child{margin-top:0}
+.gr-prose>:last-child{margin-bottom:0}
+.gr-prose :is(h1,h2,h3,h4){color:var(--text-strong);line-height:var(--leading-snug);font-weight:var(--weight-semibold);margin:var(--space-5) 0 var(--space-2)}
+.gr-prose :is(h1,h2){font-size:var(--text-16)}
+.gr-prose :is(h3,h4){font-size:var(--text-14)}
+.gr-prose :is(p,ul,ol,blockquote){margin:0 0 var(--space-3)}
+.gr-prose :is(ul,ol){padding-left:var(--space-5)}
+.gr-prose a{color:var(--link);text-decoration:none}
+.gr-prose a:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:2px}
+.gr-prose blockquote{padding-left:var(--space-3);box-shadow:inset 2px 0 0 var(--border-default);color:var(--text-muted)}
+.gr-prose code{font-family:var(--font-mono);font-size:.92em;padding:1px 4px;border-radius:var(--radius-4);background:var(--surface-inset)}
+.gr-prose pre{margin:0 0 var(--space-3);padding:var(--space-3);border-radius:var(--radius-8);background:var(--surface-inset);overflow:auto}
+.gr-prose pre code{padding:0;background:none}
+.gr-prose table{border-collapse:collapse;margin:0 0 var(--space-3);display:block;max-width:100%;overflow-x:auto;font-size:var(--text-12)}
+.gr-prose :is(th,td){border:1px solid var(--border-subtle);padding:var(--space-1-5) var(--space-2-5);text-align:left;vertical-align:top}
+.gr-prose th{background:var(--surface-inset);font-weight:var(--weight-semibold);white-space:nowrap}
+.gr-prose td code{white-space:nowrap}
+.gr-prose hr{border:0;border-top:1px solid var(--border-subtle);margin:var(--space-4) 0}

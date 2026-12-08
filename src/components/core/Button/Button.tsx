@@ -3,8 +3,8 @@ import { cx } from '../../../utils/cx';
 import { Icon, type IconSource } from '../Icon';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** solid — главное действие, accent — бренд, secondary — по умолчанию, ghost — тулбар, danger — деструктивное. */
-  variant?: 'solid' | 'accent' | 'secondary' | 'ghost' | 'danger';
+  /** solid — главное действие, accent — бренд, secondary — по умолчанию, ghost — тулбар, success — подтверждение (принять, одобрить), danger — деструктивное. */
+  variant?: 'solid' | 'accent' | 'secondary' | 'ghost' | 'success' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   /** Иконка Lucide перед текстом. */
   iconStart?: IconSource;

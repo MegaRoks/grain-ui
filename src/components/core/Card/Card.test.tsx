@@ -23,4 +23,17 @@ describe('Card', () => {
     expect(screen.getByText('Тело')).toHaveClass('gr-card__body');
     expect(screen.getByText('Футер')).toHaveClass('gr-card__footer');
   });
+  it('as="button" — кликабельная плитка: кнопка с type="button"', async () => {
+    const onClick = vi.fn();
+    render(<Card as="button" interactive onClick={onClick}>VKDOC-1</Card>);
+    const el = screen.getByRole('button', { name: 'VKDOC-1' });
+    expect(el).toHaveAttribute('type', 'button');
+    expect(el).toHaveClass('gr-card', 'gr-card--interactive');
+    el.click();
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+  it('highlight — цветная рамка', () => {
+    render(<Card highlight="accent">работает</Card>);
+    expect(screen.getByText('работает')).toHaveClass('gr-card--hl-accent');
+  });
 });

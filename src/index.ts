@@ -38,6 +38,9 @@ export * from './components/data/DescriptionList';
 export * from './components/core/Text';
 export * from './components/core/Quote';
 export * from './components/data/CodeBlock';
+export * from './components/layout/Box';
+export * from './components/core/Link';
+export * from './components/core/Prose';
 // @new-component-exports — генератор добавляет экспорты выше этой строки
 
 export { cx } from './utils/cx';

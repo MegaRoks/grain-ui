@@ -32,4 +32,8 @@ describe('Button', () => {
     expect(ref.current).toBeInstanceOf(HTMLButtonElement);
     expect(ref.current).toHaveClass('x', 'gr-btn--lg');
   });
+  it('success — зелёная кнопка подтверждения', () => {
+    render(<Button variant="success">Accept</Button>);
+    expect(screen.getByRole('button', { name: 'Accept' })).toHaveClass('gr-btn--success');
+  });
 });
