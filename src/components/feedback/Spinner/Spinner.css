@@ -1,4 +1,4 @@
-.gr-spinner{display:inline-flex;flex:none;color:var(--text-muted);width:16px;height:16px}
+.gr-spinner{position:relative;display:inline-flex;flex:none;color:var(--text-muted);width:16px;height:16px}
 .gr-spinner--sm{width:12px;height:12px}
 .gr-spinner--lg{width:24px;height:24px}
 .gr-spinner__ring{width:100%;height:100%;border-radius:var(--radius-full);border:1.5px solid var(--border-default);
