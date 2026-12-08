@@ -1,0 +1,4 @@
+.gr-list{margin:0;padding:0;list-style:none}
+.gr-list--marker{padding-left:var(--space-5);list-style:disc}
+ol.gr-list--marker{list-style:decimal}
+.gr-list--divided>.gr-list__item+.gr-list__item{border-top:1px solid var(--border-subtle)}

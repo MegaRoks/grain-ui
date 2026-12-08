@@ -35,4 +35,9 @@ describe('Text', () => {
     render(<Text tabular caps preserveLines nowrap breakAnywhere tone="inverse">f</Text>);
     expect(screen.getByText('f')).toHaveClass('gr-text--tabular', 'gr-text--caps', 'gr-text--lines', 'gr-text--nowrap', 'gr-text--break', 'gr-text--inverse');
   });
+  it('заголовок через as — размер и насыщенность из свойств', () => {
+    render(<Text as="h3" size="sm" weight="semibold">Колонка</Text>);
+    const h = screen.getByRole('heading', { level: 3, name: 'Колонка' });
+    expect(h).toHaveClass('gr-text', 'gr-text--sm', 'gr-text--semibold');
+  });
 });

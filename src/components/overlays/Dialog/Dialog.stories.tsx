@@ -4,6 +4,9 @@ import { Dialog } from './Dialog';
 import { Button } from '../../core/Button';
 import { Tabs } from '../../navigation/Tabs';
 import { Text } from '../../core/Text';
+import { Link } from '../../core/Link';
+import { Badge } from '../../core/Badge';
+import { Box } from '../../layout/Box';
 
 const meta = {
   title: 'Overlays/Dialog',
@@ -47,5 +50,24 @@ export const TallWithTabs: Story = {
         </Dialog>
       </>
     );
+  },
+};
+/** Заголовок из нескольких частей: ключ ссылкой и название — с отступом, переносятся строкой. */
+export const KeyTitle: Story = {
+  args: {
+    open: true,
+    width: 640,
+    title: (
+      <>
+        <Link href="#" mono external>VKDOC-60310</Link>
+        <Text>Экспорт отчёта в CSV</Text>
+      </>
+    ),
+    description: (
+      <Box wrap gap={1.5}>
+        <Badge tone="accent">Исполнение</Badge>
+        <Badge tone="danger">застряло</Badge>
+      </Box>
+    ),
   },
 };

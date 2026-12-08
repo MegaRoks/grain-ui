@@ -1,0 +1,3 @@
+.gr-counter{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 var(--space-1-5);
+  border-radius:var(--radius-full);background:var(--surface-inset);color:var(--text-muted);font-size:var(--text-12);
+  font-variant-numeric:tabular-nums;white-space:nowrap}

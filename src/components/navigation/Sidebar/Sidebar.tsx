@@ -12,7 +12,7 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   label?: string;
 }
 
-/** Вертикальная навигация приложения. Обычно передаётся в AppShell через sidebar. */
+/** Вертикальная навигация приложения: колонка слева в каркасе страницы. */
 export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   { header, footer, label = 'Основная навигация', children, className, ...rest },
   ref,
