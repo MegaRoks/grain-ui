@@ -30,9 +30,10 @@
 .gr-tooltip__kbd{margin-left:var(--space-1-5);padding:0 3px;border-radius:var(--radius-2);
   background:var(--tooltip-kbd-bg);color:var(--tooltip-kbd-fg);font-family:var(--font-mono);font-size:10px}
 /* Toasts stack with a translate+scale ladder and use transitions (not keyframes)
-   so rapid inserts retarget smoothly. */
-.gr-toaster{position:absolute;right:var(--space-4);bottom:var(--space-4);width:356px;height:76px}
-.gr-toast{position:absolute;right:0;bottom:0;width:100%;display:flex;align-items:flex-start;gap:var(--space-2-5);
+   so rapid inserts retarget smoothly. Выше диалога и шторки (50): ошибка кнопки из окна должна быть видна;
+   пустая область стопки клики не перехватывает. */
+.gr-toaster{position:absolute;z-index:60;right:var(--space-4);bottom:var(--space-4);width:356px;height:76px;pointer-events:none}
+.gr-toast{pointer-events:auto;position:absolute;right:0;bottom:0;width:100%;display:flex;align-items:flex-start;gap:var(--space-2-5);
   padding:var(--space-3);border-radius:var(--radius-card);background:var(--surface-overlay);
   box-shadow:var(--shadow-lg);transform-origin:bottom center;
   transition:transform var(--duration-drawer) var(--ease),opacity var(--duration-drawer) var(--ease)}

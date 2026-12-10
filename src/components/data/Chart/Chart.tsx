@@ -56,6 +56,8 @@ export function niceTicks(min: number, max: number, count = 4): number[] {
 
 const M = { top: 8, right: 8, bottom: 24, left: 44 };
 const SCROLL_PAD = 8;
+/** Место под полосу прокрутки: накладная (macOS) иначе ложится на подписи оси X. */
+const SCROLLBAR = 12;
 
 const finite = (v: unknown) => (isFinite(Number(v)) ? Number(v) : 0);
 
@@ -93,7 +95,8 @@ function useChart<T extends Datum>(p: BarChartProps<T>, band: boolean) {
   const scroll = M.left + bandsW + M.right > visibleW;
   const left = scroll ? SCROLL_PAD : M.left;
   const W = scroll ? left + bandsW + M.right : visibleW;
-  const H = p.fill ? Math.max(plot.height, p.height ?? 240) : (p.height ?? 240);
+  const barH = scroll ? SCROLLBAR : 0;
+  const H = p.fill ? Math.max(plot.height - barH, p.height ?? 240) : (p.height ?? 240);
   const iw = W - left - M.right;
   const ih = H - M.top - M.bottom;
   const sy = (v: number) => M.top + ih - ((v - y0) / (y1 - y0)) * ih;
@@ -183,7 +186,7 @@ function useChart<T extends Datum>(p: BarChartProps<T>, band: boolean) {
         <div
           ref={plotRef}
           className={cx('gr-chart__plot', scroll && 'gr-chart__plot--scroll')}
-          style={{ marginLeft: scroll ? M.left : undefined, minHeight: p.fill ? (p.height ?? 240) : undefined }}
+          style={{ marginLeft: scroll ? M.left : undefined, paddingBottom: barH || undefined, minHeight: p.fill ? (p.height ?? 240) + barH : undefined }}
         >
           <svg width={W} height={H} role="img" aria-label={p.label} tabIndex={0} className="gr-chart__svg" {...handlers}>
             {grid}

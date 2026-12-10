@@ -63,6 +63,7 @@ describe('Chart', () => {
     expect(container.querySelector('.gr-chart__axis')).toHaveTextContent('40');
     expect([...plot.querySelectorAll('text')].every((t) => t.textContent!.startsWith('d'))).toBe(true);
     expect(plot.scrollLeft).toBe(0);
+    expect(plot).toHaveStyle({ paddingBottom: '12px' });
     rerender(<BarChart label="Ошибки" {...props} scrollTo="end" />);
     expect(plot.scrollLeft).toBeGreaterThan(0);
     rerender(<BarChart label="Ошибки" {...props} data={many.slice(0, 3)} scrollTo="end" />);
