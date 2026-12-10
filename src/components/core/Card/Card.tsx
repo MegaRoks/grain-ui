@@ -40,12 +40,12 @@ export interface CardHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 export function CardHeader({ title, subtitle, actions, children, className, ...rest }: CardHeaderProps) {
   return (
     <div className={cx('gr-card__header', className)} {...rest}>
-      <div>
+      <div className="gr-card__heading">
         {title ? <h3 className="gr-card__title">{title}</h3> : null}
         {subtitle ? <p className="gr-card__sub">{subtitle}</p> : null}
         {children}
       </div>
-      {actions ? <div style={{ display: 'flex', gap: 'var(--space-1)' }}>{actions}</div> : null}
+      {actions ? <div className="gr-card__actions">{actions}</div> : null}
     </div>
   );
 }

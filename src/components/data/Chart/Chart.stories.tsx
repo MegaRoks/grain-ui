@@ -43,6 +43,35 @@ export const Bars: Story = {
     />
   ),
 };
+export const StackedBars: Story = {
+  render: () => (
+    <BarChart
+      label="Ошибки по дням"
+      data={days.map((d, i) => ({ date: d.date, ts: (i * 7) % 5, test: (i * 3) % 4, ci: i % 6 ? 0 : 3 }))}
+      x="date"
+      xFormat={xf}
+      stacked
+      minBandWidth={14}
+      scrollTo="end"
+      series={[{ key: 'ts', label: 'TypeScript' }, { key: 'test', label: 'Тесты' }, { key: 'ci', label: 'CI' }]}
+      height={220}
+    />
+  ),
+};
+export const ScrollingBars: Story = {
+  render: () => (
+    <BarChart
+      label="Запросы по дням"
+      data={days}
+      x="date"
+      xFormat={xf}
+      minBandWidth={56}
+      scrollTo="end"
+      series={[{ key: 'requests', label: 'Запросы' }]}
+      height={220}
+    />
+  ),
+};
 export const SparklineKpi: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 16 }}>

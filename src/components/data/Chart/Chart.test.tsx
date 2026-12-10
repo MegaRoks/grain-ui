@@ -50,10 +50,35 @@ describe('Chart', () => {
     const ticks = [...container.querySelectorAll('text.gr-chart__tick')].map((t) => t.textContent).filter((t) => t && t.startsWith('601'));
     expect(ticks).toHaveLength(20);
     expect(container.querySelector('.gr-chart__plot')).toHaveClass('gr-chart__plot--scroll');
-    expect(screen.getByRole('img', { name: 'Токены' })).toHaveAttribute('width', String(44 + 8 + 20 * 48));
+    expect(screen.getByRole('img', { name: 'Токены' })).toHaveAttribute('width', String(8 + 8 + 20 * 48));
     const svg = screen.getByRole('img', { name: 'Токены' });
     act(() => { svg.focus(); });
     expect(screen.getByRole('status')).toHaveTextContent('VKDOC-60119');
+  });
+  it('прокрутка: шкала Y — отдельно от прокручиваемой области; scrollTo="end" открывает последние данные', () => {
+    const many = Array.from({ length: 40 }, (_, i) => ({ day: 'd' + i, v: i }));
+    const props = { data: many, x: 'day' as const, series: [{ key: 'v', label: 'Ошибки' }], minBandWidth: 48 };
+    const { container, rerender } = render(<BarChart label="Ошибки" {...props} />);
+    const plot = container.querySelector('.gr-chart__plot')!;
+    expect(container.querySelector('.gr-chart__axis')).toHaveTextContent('40');
+    expect([...plot.querySelectorAll('text')].every((t) => t.textContent!.startsWith('d'))).toBe(true);
+    expect(plot.scrollLeft).toBe(0);
+    rerender(<BarChart label="Ошибки" {...props} scrollTo="end" />);
+    expect(plot.scrollLeft).toBeGreaterThan(0);
+    rerender(<BarChart label="Ошибки" {...props} data={many.slice(0, 3)} scrollTo="end" />);
+    expect(container.querySelector('.gr-chart__axis')).not.toBeInTheDocument();
+    expect(plot).not.toHaveClass('gr-chart__plot--scroll');
+  });
+  it('stacked: отрезки друг на друге в одном столбце, нули не рисуются, шкала — по сумме', () => {
+    const { container } = render(
+      <BarChart label="Ошибки" stacked data={[{ day: 'Пн', a: 30, b: 50 }, { day: 'Вт', a: 0, b: 10 }]} x="day" series={[{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }]} />,
+    );
+    const bars = [...container.querySelectorAll('.gr-chart__bar')];
+    const num = (el: Element, a: string) => Number(el.getAttribute(a));
+    expect(bars).toHaveLength(3);
+    expect(num(bars[0], 'x')).toBe(num(bars[1], 'x'));
+    expect(num(bars[1], 'y') + num(bars[1], 'height')).toBeCloseTo(num(bars[0], 'y'));
+    expect([...container.querySelectorAll('text.gr-chart__tick')].map((t) => t.textContent)).toContain('80');
   });
   it('Sparkline — img с подписью', () => {
     render(<Sparkline data={[1, 3, 2, 5]} label="Рост" />);
