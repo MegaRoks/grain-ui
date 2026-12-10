@@ -14,8 +14,10 @@ a.gr-card{display:block;color:inherit;text-decoration:none}
 @media (hover:hover) and (pointer:fine){.gr-card--interactive:hover{box-shadow:var(--shadow-md)}
   .gr-card--interactive.gr-card--hl-accent:hover{box-shadow:var(--shadow-md),inset 0 0 0 1px var(--border-accent)}
   .gr-card--interactive.gr-card--hl-danger:hover{box-shadow:var(--shadow-md),inset 0 0 0 1px var(--border-danger)}}
-.gr-card__header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);
+.gr-card__header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--space-3);
   padding:var(--space-4) var(--space-4) 0}
+.gr-card__heading{flex:1 1 180px;min-width:0}
+.gr-card__actions{display:flex;gap:var(--space-1);max-width:100%}
 .gr-card__title{margin:0;font-size:var(--text-14);font-weight:var(--weight-semibold);
   letter-spacing:var(--tracking-heading);color:var(--text-strong)}
 .gr-card__sub{margin:2px 0 0;font-size:var(--text-12);color:var(--text-muted)}
