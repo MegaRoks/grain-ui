@@ -25,7 +25,7 @@ npm run test:watch   # tests in watch mode
 From GitHub (the build runs automatically via `prepare`):
 
 ```bash
-npm i github:MegaRoks/grain-ui#v0.6.6
+npm i github:MegaRoks/grain-ui#v0.6.7
 ```
 
 ```tsx
