@@ -34,3 +34,11 @@ export const Diff: Story = {
     children: "diff --git a/src/cache.ts b/src/cache.ts\n--- a/src/cache.ts\n+++ b/src/cache.ts\n@@ -10,3 +10,4 @@ export class Cache {\n   get(key: string) {\n-    return this.map[key];\n+    const hit = this.map.get(key);\n+    return hit ?? null;\n   }",
   },
 };
+export const DiffLineNumbers: Story = {
+  args: {
+    diff: true,
+    lineNumbers: true,
+    wrap: false,
+    children: "@@ -10,3 +10,4 @@ export class Cache {\n   get(key: string) {\n-    return this.map[key];\n+    const hit = this.map.get(key);\n+    return hit ?? null;\n   }\n@@ -40,2 +41,2 @@ export class Cache {\n-  clear() { this.map = {}; }\n+  clear() { this.map.clear(); }\n   size() {",
+  },
+};

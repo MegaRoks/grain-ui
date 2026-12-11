@@ -29,4 +29,27 @@ describe('CodeBlock', () => {
     expect(container.querySelector('pre')).toHaveClass('gr-codeblock--nowrap');
     expect(container.querySelector('.gr-codeblock__no')).toBeNull();
   });
+  it('дифф с номерами: две колонки — до и после правки — по заголовкам @@; заголовок между кусками — разделитель «⋯» без подсказки git, перед первым куском его нет', () => {
+    const text = '@@ -10,3 +10,4 @@ export class Cache {\n   get(key) {\n-    return a;\n+    const hit = b;\n+    return hit;\n   }\n@@ -40 +41 @@\n-x\n+y';
+    const { container } = render(<CodeBlock diff lineNumbers>{text}</CodeBlock>);
+    const rows = [...container.querySelectorAll('.gr-codeblock__line')].map((l) => {
+      const [o, n] = [...l.querySelectorAll('.gr-codeblock__no')].map((x) => x.textContent?.trim());
+      return [o, n, l.textContent?.replace(/^[\s\d]+/, '')];
+    });
+    expect(rows).toEqual([
+      ['10', '10', 'get(key) {'],
+      ['11', '', '-    return a;'],
+      ['', '11', '+    const hit = b;'],
+      ['', '12', '+    return hit;'],
+      ['12', '13', '}'],
+      ['', '', '⋯'],
+      ['40', '', '-x'],
+      ['', '41', '+y'],
+    ]);
+    expect(container.querySelectorAll('.gr-codeblock__line--hunk')).toHaveLength(1);
+  });
+  it('номера без diff — с 1', () => {
+    const { container } = render(<CodeBlock lineNumbers>{'a\nb'}</CodeBlock>);
+    expect([...container.querySelectorAll('.gr-codeblock__no')].map((n) => n.textContent)).toEqual(['1', '2']);
+  });
 });
