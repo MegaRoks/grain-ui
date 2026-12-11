@@ -48,6 +48,12 @@ describe('правила стилей', () => {
     expect(css).toMatch(/\.gr-tooltip\[data-state="closed"\]\{[^}]*visibility:hidden/);
   });
 
+  it('тост переносит длинное слово (путь, JSON), а не вылезает за край', () => {
+    const css = readFileSync(join(root, 'styles/components/overlays.css'), 'utf8');
+    expect(css).toMatch(/\.gr-toast__title\{[^}]*overflow-wrap:anywhere/);
+    expect(css).toMatch(/\.gr-toast__desc\{[^}]*overflow-wrap:anywhere/);
+  });
+
   it('styles/index.css не тянет шрифты (они в fonts.css)', () => {
     expect(readFileSync(join(root, 'styles/index.css'), 'utf8')).not.toMatch(/fontsource/);
   });
