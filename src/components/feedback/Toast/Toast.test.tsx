@@ -22,12 +22,18 @@ describe('Toaster', () => {
     render(<Toaster toasts={toasts} max={4} />);
     expect(screen.getAllByRole('status')).toHaveLength(4);
   });
-  it('скрыть можно только передний, с его id', async () => {
+  it('столбец: каждое уведомление целиком и со своим «Скрыть»', async () => {
     const onDismiss = vi.fn();
-    render(<Toaster toasts={toasts} onDismiss={onDismiss} />);
+    render(<Toaster toasts={toasts.slice(0, 3)} onDismiss={onDismiss} />);
     const btns = screen.getAllByRole('button', { name: 'Скрыть' });
-    expect(btns).toHaveLength(1);
-    await userEvent.click(btns[0]);
-    expect(onDismiss).toHaveBeenCalledWith(0);
+    expect(btns).toHaveLength(3);
+    await userEvent.click(btns[2]);
+    expect(onDismiss).toHaveBeenCalledWith(2);
+  });
+  it('новое — внизу, старые выше: сдвиг вверх растёт с индексом', () => {
+    render(<Toaster toasts={toasts.slice(0, 2)} />);
+    const [newest, older] = screen.getAllByRole('status');
+    expect(newest.style.transform).toBe('translateY(0px)');
+    expect(older.style.transform).toMatch(/^translateY\(-\d+px\)$/);
   });
 });
