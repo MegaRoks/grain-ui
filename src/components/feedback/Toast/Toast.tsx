@@ -17,24 +17,29 @@ export interface ToastProps {
   action?: React.ReactNode;
   /** false проигрывает exit-переход (держите узел ~400ms). */
   open?: boolean;
-  /** Индекс в стопке: 0 — передний. Задаётся Toaster. */
+  /** Индекс в столбце: 0 — нижний, самый новый. Задаётся Toaster. */
   depth?: number;
+  /** Сдвиг вверх от нижнего края столбца, px. Задаётся Toaster. */
+  offset?: number;
   onDismiss?: () => void;
   dismissLabel?: string;
   style?: React.CSSProperties;
 }
 
 /** Уведомление. CSS-переходы (не keyframes) — быстрые вставки перенаправляются плавно. */
-export function Toast({ title, description, tone = 'info', action, open = true, depth = 0, onDismiss, dismissLabel = 'Скрыть', style }: ToastProps) {
+export const Toast = React.forwardRef<HTMLDivElement, ToastProps>(function Toast(
+  { title, description, tone = 'info', action, open = true, depth = 0, offset = 0, onDismiss, dismissLabel = 'Скрыть', style },
+  ref,
+) {
   const t = TONE[tone] ?? TONE.info;
   return (
     <div
+      ref={ref}
       className="gr-toast"
       role={tone === 'error' ? 'alert' : 'status'}
       data-state={open ? 'open' : 'closed'}
       style={{
-        transform: open ? 'translateY(' + depth * -14 + 'px) scale(' + (1 - depth * 0.05) + ')' : undefined,
-        opacity: open ? (depth > 2 ? 0 : 1) : undefined,
+        transform: open ? 'translateY(' + -offset + 'px)' : undefined,
         zIndex: 10 - depth,
         ...style,
       }}
@@ -54,7 +59,7 @@ export function Toast({ title, description, tone = 'info', action, open = true, 
       ) : null}
     </div>
   );
-}
+});
 
 export type ToastItem = ToastProps & { id: string | number };
 
@@ -67,11 +72,45 @@ export interface ToasterProps {
   style?: React.CSSProperties;
 }
 
+const GAP = 8;
+
+/** Столбец уведомлений: новые — внизу, у угла; каждое целиком и со своим «Скрыть». */
 export function Toaster({ toasts, onDismiss, max = 4, style }: ToasterProps) {
+  const shown = toasts.slice(0, max);
+  const nodes = React.useRef(new Map<string | number, HTMLDivElement>());
+  const [heights, setHeights] = React.useState<Record<string, number>>({});
+
+  React.useLayoutEffect(() => {
+    const next: Record<string, number> = {};
+    nodes.current.forEach((el, id) => {
+      next[String(id)] = el.offsetHeight;
+    });
+    const same = Object.keys(next).length === Object.keys(heights).length && Object.entries(next).every(([k, v]) => heights[k] === v);
+    if (!same) setHeights(next);
+  });
+
+  const offsets: number[] = [];
+  let acc = 0;
+  for (const t of shown) {
+    offsets.push(acc);
+    acc += (heights[String(t.id)] ?? 0) + GAP;
+  }
+
   return (
-    <div className="gr-toaster" aria-live="polite" style={style}>
-      {toasts.slice(0, max).map((t, i) => (
-        <Toast key={t.id} {...t} depth={i} open={t.open !== false} onDismiss={i === 0 && onDismiss ? () => onDismiss(t.id) : undefined} />
+    <div className="gr-toaster" aria-live="polite" style={{ ...(acc > 0 ? { height: acc - GAP } : null), ...style }}>
+      {shown.map((t, i) => (
+        <Toast
+          key={t.id}
+          {...t}
+          ref={(el) => {
+            if (el) nodes.current.set(t.id, el);
+            else nodes.current.delete(t.id);
+          }}
+          depth={i}
+          offset={offsets[i]}
+          open={t.open !== false}
+          onDismiss={onDismiss ? () => onDismiss(t.id) : undefined}
+        />
       ))}
     </div>
   );
