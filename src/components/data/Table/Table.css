@@ -4,9 +4,10 @@
 .gr-table th{position:sticky;top:0;z-index:1;height:36px;padding:0 var(--space-3);background:var(--surface-card);
   box-shadow:inset 0 -1px 0 var(--border-subtle);text-align:left;white-space:nowrap;
   font-size:var(--text-12);font-weight:var(--weight-medium);color:var(--text-muted)}
-.gr-table td{height:44px;padding:0 var(--space-3);box-shadow:inset 0 -1px 0 var(--border-subtle);vertical-align:middle}
+/* отступ по вертикали — для ячеек в две строки: без него строка растягивается и текст ложится на границы; border-box держит высоту однострочной строки прежней */
+.gr-table td{box-sizing:border-box;height:44px;padding:var(--space-2) var(--space-3);box-shadow:inset 0 -1px 0 var(--border-subtle);vertical-align:middle}
 .gr-table tbody tr:last-child td{box-shadow:none}
-.gr-table--compact td{height:34px}
+.gr-table--compact td{height:34px;padding-block:var(--space-1-5)}
 /* anywhere у Code обнуляет min-content: автораскладка сжала бы колонку кода до символа; break-word переносит, но ширину не отдаёт */
 .gr-table td .gr-code{overflow-wrap:break-word}
 .gr-table td.gr-table__truncate{max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
