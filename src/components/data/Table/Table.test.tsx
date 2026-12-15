@@ -66,6 +66,11 @@ describe('Table', () => {
     expect(cell).toHaveAttribute('title', 'grain-web');
     expect(screen.getByRole('cell', { name: /^1\s200$/ })).not.toHaveAttribute('title');
   });
+  it('rowTone: тон строки по записи, без тона — обычная строка', () => {
+    render(<Table caption="Проекты" columns={columns} rows={rows} rowKey="id" rowTone={(r) => (r.requests > 50000 ? 'danger' : r.requests < 100 ? 'warning' : null)} />);
+    const tones = screen.getAllByRole('row').slice(1).map((r) => r.getAttribute('data-tone'));
+    expect(tones).toEqual([null, 'danger', 'warning']);
+  });
   it('пустая строка — без подсветки при наведении', () => {
     render(<Table caption="Проекты" columns={columns} rows={[]} rowKey="id" empty="Пусто" />);
     expect(screen.getByText('Пусто').closest('tr')).toHaveAttribute('data-empty');

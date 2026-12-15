@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import { Table, type TableColumn } from './Table';
+import { Table, type TableColumn, type TableRowTone } from './Table';
 import { Badge } from '../../core/Badge';
 import { Avatar } from '../Avatar';
 import { Button } from '../../core/Button';
@@ -53,6 +53,7 @@ export const Selectable: Story = {
     );
   },
 };
+export const RowTone: Story = { args: { rowTone: ((d: Deploy) => (d.status === 'error' ? 'danger' : d.status === 'building' ? 'warning' : null)) as (row: unknown) => TableRowTone | null } };
 export const Compact: Story = { args: { density: 'compact' } };
 export const StickyHeader: Story = { args: { maxHeight: 200, rows: [...DATA, ...DATA.map((d) => ({ ...d, id: d.id + 'b' })), ...DATA.map((d) => ({ ...d, id: d.id + 'c' }))] } };
 export const Loading: Story = { args: { loading: true } };

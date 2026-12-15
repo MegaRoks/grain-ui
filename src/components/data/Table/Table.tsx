@@ -24,6 +24,9 @@ export interface TableColumn<T> {
   truncate?: boolean;
 }
 
+/** Тон строки таблицы: фон из статусных токенов. */
+export type TableRowTone = 'accent' | 'success' | 'warning' | 'danger';
+
 export interface TableProps<T> {
   columns: TableColumn<T>[];
   rows: T[];
@@ -51,6 +54,8 @@ export interface TableProps<T> {
   style?: React.CSSProperties;
   selectAllLabel?: string;
   selectRowLabel?: (row: T) => string;
+  /** Тон строки — фон по статусу записи (ошибка, предупреждение); null — обычная строка. Выбранная строка важнее тона. */
+  rowTone?: (row: T) => TableRowTone | null | undefined;
 }
 
 const collator = typeof Intl !== 'undefined' ? new Intl.Collator('ru', { numeric: true, sensitivity: 'base' }) : null;
@@ -71,7 +76,7 @@ export function Table<T>({
   columns, rows, rowKey, caption, sort, defaultSort = null, onSortChange, manualSort,
   selectedKeys, onSelectionChange, loading, loadingRows = 5, empty = 'Нет данных',
   density = 'default', maxHeight, className, style,
-  selectAllLabel = 'Выбрать все', selectRowLabel = () => 'Выбрать строку',
+  selectAllLabel = 'Выбрать все', selectRowLabel = () => 'Выбрать строку', rowTone,
 }: TableProps<T>) {
   const [innerSort, setInnerSort] = React.useState<SortState | null>(defaultSort);
   const activeSort = sort !== undefined ? sort : innerSort;
@@ -165,7 +170,7 @@ export function Table<T>({
               const k = keyOf(row);
               const isSel = selected.has(k);
               return (
-                <tr key={k} aria-selected={selectable ? isSel : undefined} data-selected={isSel || undefined}>
+                <tr key={k} aria-selected={selectable ? isSel : undefined} data-selected={isSel || undefined} data-tone={rowTone?.(row) ?? undefined}>
                   {selectable ? (
                     <td className="gr-table__check">
                       <Checkbox aria-label={selectRowLabel(row)} checked={isSel} onChange={() => toggleRow(k)} />
