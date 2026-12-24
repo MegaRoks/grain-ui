@@ -54,6 +54,7 @@
   --status-danger-bg:var(--red-50);     --status-danger-fg:var(--red-600);     --status-danger-icon:var(--red-500);
 
   --chart-1:var(--accent-500); --chart-2:var(--green-500); --chart-3:var(--amber-500); --chart-4:var(--gray-500); --chart-5:var(--red-500);
+  --chart-6:var(--orange-500); --chart-7:var(--teal-500); --chart-8:var(--magenta-500); --chart-9:var(--violet-500);
   --chart-grid:var(--ink-a6);
   --sidebar-w:240px;
 }
@@ -107,6 +108,7 @@
   --status-danger-bg:rgba(220,59,67,.18);  --status-danger-fg:#FF8A8F;           --status-danger-icon:#F06A70;
 
   --chart-1:var(--accent-400); --chart-2:#3FC27A; --chart-3:#F0A92E; --chart-4:#8A8A85; --chart-5:#F06A70;
+  --chart-6:#E76624; --chart-7:#00A888; --chart-8:#E24D8B; --chart-9:#9887EF;
   --chart-grid:rgba(255,255,255,.07);
   --shadow-xs:0 1px 2px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.08);
 }

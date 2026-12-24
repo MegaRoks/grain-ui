@@ -37,7 +37,10 @@ interface BaseChartProps<T extends Datum> {
 
 const compact = typeof Intl !== 'undefined' ? new Intl.NumberFormat('ru-RU', { notation: 'compact', maximumFractionDigits: 1 }) : null;
 const defaultFormat = (v: number) => (compact ? compact.format(v) : String(v));
-export const seriesColor = (s: ChartSeries, i: number) => s.color ?? 'var(--chart-' + ((i % 5) + 1) + ')';
+/** Сколько цветов серий в теме: --chart-1…--chart-9. */
+export const CHART_COLORS = 9;
+
+export const seriesColor = (s: ChartSeries, i: number) => s.color ?? 'var(--chart-' + ((i % CHART_COLORS) + 1) + ')';
 
 /** «Красивые» деления оси: шаг 1/2/2.5/5·10ⁿ. */
 export function niceTicks(min: number, max: number, count = 4): number[] {
