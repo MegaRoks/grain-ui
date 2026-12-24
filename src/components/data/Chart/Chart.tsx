@@ -31,6 +31,8 @@ interface BaseChartProps<T extends Datum> {
   label: string;
   /** Показать легенду. По умолчанию — если серий больше одной. */
   legend?: boolean;
+  /** Не показывать в подсказке серии с нулём или без значения в этой точке. */
+  tipSkipZero?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -163,13 +165,13 @@ function useChart<T extends Datum>(p: BarChartProps<T>, band: boolean) {
       style={{ left: Math.min(Math.max(sx(active), 80), W - 80), top: M.top }}
     >
       <div className="gr-chart__tip-x">{xf(p.data[active][p.x])}</div>
-      {p.series.map((s, i) => (
+      {p.series.map((s, i) => (p.tipSkipZero && !finite(p.data[active][s.key]) ? null : (
         <div key={s.key} className="gr-chart__tip-row">
           <i style={{ background: seriesColor(s, i) }} />
           <span>{s.label}</span>
           <b>{fmt(Number(p.data[active][s.key]))}</b>
         </div>
-      ))}
+      )))}
     </div>
   ) : null;
 

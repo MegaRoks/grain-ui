@@ -39,6 +39,14 @@ describe('Chart', () => {
     act(() => (svg as unknown as SVGElement).blur());
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
+  it('tipSkipZero убирает из подсказки серии с нулём', () => {
+    const rows = [{ day: 'Пн', req: 120, err: 0 }];
+    render(<BarChart label="Стопка" data={rows} x="day" series={series} stacked tipSkipZero />);
+    const svg = screen.getByRole('img', { name: 'Стопка' });
+    act(() => (svg as unknown as SVGElement).focus());
+    expect(screen.getByRole('status')).toHaveTextContent('Запросы');
+    expect(screen.getByRole('status')).not.toHaveTextContent('Ошибки');
+  });
   it('BarChart рисует столбец на каждое значение', () => {
     const { container } = render(<BarChart label="Деплои" data={data} x="day" series={series} />);
     expect(container.querySelectorAll('.gr-chart__bar')).toHaveLength(6);
