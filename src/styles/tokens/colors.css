@@ -12,6 +12,9 @@
   --amber-50:#FDF4E3;  --amber-500:#D99100; --amber-600:#A96F00;
   --red-50:#FDEDEE;    --red-500:#DC3B43;   --red-600:#B22A33;
 
+  /* Extra categorical hues — chart series only, never UI states. */
+  --orange-500:#F47230; --teal-500:#00B894; --magenta-500:#E0569B; --violet-500:#6A4CE2;
+
   /* Alpha inks — always prefer these over opaque greys for borders and scrims,
      so a control reads correctly on any surface underneath it. */
   --ink-a3:rgba(17,17,16,.03); --ink-a6:rgba(17,17,16,.06); --ink-a10:rgba(17,17,16,.10);

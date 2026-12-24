@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import { LineChart, BarChart, Sparkline, niceTicks } from './Chart';
+import { LineChart, BarChart, Sparkline, niceTicks, seriesColor } from './Chart';
 
 const data = [
   { day: 'Пн', req: 120, err: 4 },
@@ -9,6 +9,13 @@ const data = [
 const series = [{ key: 'req', label: 'Запросы' }, { key: 'err', label: 'Ошибки' }];
 
 describe('Chart', () => {
+  it('цвета серий по умолчанию — девять --chart-N по кругу, свой color важнее', () => {
+    expect(seriesColor({ key: 'a', label: 'A' }, 5)).toBe('var(--chart-6)');
+    expect(seriesColor({ key: 'a', label: 'A' }, 8)).toBe('var(--chart-9)');
+    expect(seriesColor({ key: 'a', label: 'A' }, 9)).toBe('var(--chart-1)');
+    expect(seriesColor({ key: 'a', label: 'A', color: 'red' }, 0)).toBe('red');
+  });
+
   it('niceTicks даёт «круглые» деления, покрывающие диапазон', () => {
     expect(niceTicks(0, 180)).toEqual([0, 50, 100, 150, 200]);
     expect(niceTicks(0, 1)).toEqual([0, 0.25, 0.5, 0.75, 1]);
